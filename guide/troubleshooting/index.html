@@ -52,7 +52,7 @@
       "description": "아인이 반응이 없거나, 권한이 빠졌다고 나오거나, 봇 계정 연결이 끊겼을 때 증상별 원인과 해결 순서.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-09-09",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-10",
       "mainEntityOfPage": "https://einbot.kr/guide/troubleshooting/",
       "image": "https://einbot.kr/og.png?v=2",
       "author": { "@id": "https://einbot.kr/#org" },
@@ -91,6 +91,11 @@
           "@type": "Question",
           "name": "TITS가 \"연결되지 않음\"이에요",
           "acceptedAnswer": { "@type": "Answer", "text": "TITS가 실행 중이고, TITS 설정(오른쪽 아래 톱니바퀴)의 API가 \"Enabled ON\"인지 확인합니다. TITS의 API 포트(기본 42069)와 기능 창의 포트가 같은지 확인합니다. 설정을 수정한 뒤 15초 정도 기다립니다. 아인은 15초마다 다시 연결을 시도합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "VTube Studio에 허용 창이 안 떠요",
+          "acceptedAnswer": { "@type": "Answer", "text": "허용 창은 TITS가 아니라 VTube Studio 화면에 표시됩니다. TITS를 실행한 뒤 VTube Studio 화면을 확인합니다. VTube Studio가 다른 창 뒤에 가려져 있을 수 있습니다. VTube Studio 설정에서 \"Start API (allow plugins)\"를 켭니다. 꺼져 있으면 허용 창이 표시되지 않습니다. 켜지면 그 아래 Status에 \"API started and running.\"이 표시됩니다. 그래도 허용 창이 표시되지 않으면 VTube Studio와 TITS를 모두 종료합니다. VTube Studio를 먼저 실행한 뒤 TITS를 실행합니다. 이전에 [Allow]를 누른 적이 있으면 허용 창은 다시 표시되지 않습니다. 이 경우 TITS를 실행한 상태에서 Status에 \"Plugins connected: 1\"이 표시되는지 확인합니다. 표시되면 화면·소리 가이드의 TITS 연결 순서 3번부터 진행합니다. 허용 창은 TITS와 VTube Studio를 연결할 때 표시되며, 아인의 설정과는 관계가 없습니다. 그래도 해결되지 않으면 문의해 주세요." }
         },
         {
           "@type": "Question",
@@ -258,12 +263,12 @@
       <p class="eyebrow">문제 해결 가이드</p>
       <h1>치지직 채팅봇이 안 될 때 확인할 것</h1>
       <p class="lead">봇은 방송 중에만 채팅에 응답합니다.</p>
-      <p class="meta">2026년 11월 27일 수정</p>
+      <p class="meta">2026년 12월 10일 수정</p>
       <p class="ask">설치·로그인·이용권 관련 문제는 → <a href="#wizard">아래 세 번째 묶음</a> · 아인을 아직 설치하지 않았다면 → <a href="/guide/install/">설치 가이드</a>(5분)</p>
 
       <div class="toc-top"><b>차례</b>
         <div class="grp"><b>봇·인사</b><a href="#none">봇을 켰는데 채팅에 아무 반응이 없어요</a><a href="#scope">"권한이 빠졌습니다"라고 나와요</a><a href="#sub">후원 인사는 되는데 구독 인사만 안 나가요</a><a href="#cookie">"봇 계정 연결 끊김" 알림이 떠요</a><a href="#myname">봇 이름이 아니라 "아인 봇"으로 대답해요</a><a href="#boticon">봇 계정 프로필 사진이 아인 그림으로 바뀌었어요</a><a href="#gift">구독권 선물 인사가 안 나가요</a><a href="#follow">팔로우 인사·팔로우 알림이 안 나와요</a><a href="#twice">인사가 두 번 나가요</a><a href="#settings">설정을 바꿨는데 반영이 안 돼요</a></div>
-        <div class="grp"><b>기능 창·화면·소리</b><a href="#features">[기능] 버튼을 눌러도 창이 안 열려요</a><a href="#overlay">OBS에 오버레이가 안 보여요</a><a href="#chat">채팅 오버레이에 채팅이 안 올라와요</a><a href="#alertsound">알림 소리가 안 나요</a><a href="#tts">TTS 소리가 안 나요 / 방송에 안 나가요</a><a href="#tits">TITS가 "연결되지 않음"이에요</a><a href="#roulette">후원 룰렛을 껐는데 돌아요 / 켜지 않았는데 돌아요</a><a href="#attendlist">출석부에 시청자가 안 나와요 / OBS 독이 비어 있어요</a></div>
+        <div class="grp"><b>기능 창·화면·소리</b><a href="#features">[기능] 버튼을 눌러도 창이 안 열려요</a><a href="#overlay">OBS에 오버레이가 안 보여요</a><a href="#chat">채팅 오버레이에 채팅이 안 올라와요</a><a href="#alertsound">알림 소리가 안 나요</a><a href="#tts">TTS 소리가 안 나요 / 방송에 안 나가요</a><a href="#tits">TITS가 "연결되지 않음"이에요</a><a href="#tits-allow">VTube Studio에 허용 창이 안 떠요</a><a href="#roulette">후원 룰렛을 껐는데 돌아요 / 켜지 않았는데 돌아요</a><a href="#attendlist">출석부에 시청자가 안 나와요 / OBS 독이 비어 있어요</a></div>
         <div class="grp"><b>설치·로그인·이용권</b><a href="#wizard">"치지직 로그인이 풀렸습니다" 띠가 떠요 / 초기 설정 화면이 다시 열려요</a><a href="#moved">"치지직 연결이 새로 바뀌었습니다" 띠가 떠요</a><a href="#restart">"봇을 껐다 켜야 적용됩니다" 띠가 떠요</a><a href="#server">"기다리는 중입니다" 띠가 떠요 (아인 서버·치지직이 잠시 응답하지 않을 때)</a><a href="#white">로그인하다가 하얀 화면에서 멈춰요</a><a href="#license">무료 체험이 끝났다고 나와요</a><a href="#quit">창을 닫아도 봇이 계속 돌아요</a><a href="#autostart">컴퓨터를 켜면 아인이 저절로 켜져요 (자동 시작 끄기·켜기)</a><a href="#update">아인이 잠깐 꺼졌다 켜졌어요 (자동 업데이트)</a><a href="#noupdate">새 버전으로 업데이트되지 않아요</a><a href="#uninstall">아인을 지우려면</a><a href="#store">Microsoft Store에서 설치가 안 돼요</a><a href="#contact">그래도 안 되면</a></div>
       </div>
 
@@ -288,6 +293,7 @@
           <li><a href="#alertsound">알림 소리가 안 나요</a></li>
           <li><a href="#tts">TTS 소리가 안 나요 / 방송에 안 나가요</a></li>
           <li><a href="#tits">TITS가 "연결되지 않음"이에요</a></li>
+          <li><a href="#tits-allow">VTube Studio에 허용 창이 안 떠요</a></li>
           <li><a href="#roulette">후원 룰렛을 껐는데 돌아요 / 켜지 않았는데 돌아요</a></li>
           <li><a href="#attendlist">출석부에 시청자가 안 나와요 / OBS 독이 비어 있어요</a></li>
           <li class="grp">설치·로그인·이용권</li>
@@ -505,7 +511,20 @@
           <li>설정을 수정한 뒤 15초 정도 기다립니다. 아인은 15초마다 다시 연결을 시도합니다.</li>
         </ol>
       </div>
-      <p>아이템을 던져도 아바타에 변화가 없으면 TITS 왼쪽 목록에서 VTube Studio 연결 상태(✓)를 확인합니다.</p>
+      <p>아이템을 던져도 아바타에 변화가 없으면 TITS를 실행한 상태에서 VTube Studio 설정의 Status에 "Plugins connected: 1"이 표시되는지 확인합니다. 표시되지 않으면 <a href="#tits-allow">VTube Studio에 허용 창이 안 떠요</a> 항목을 참고합니다.</p>
+
+      <h2 id="tits-allow">VTube Studio에 허용 창이 안 떠요</h2>
+      <p class="sym">증상: TITS를 실행해도 [Allow]를 누르는 플러그인 허용 창이 표시되지 않습니다.</p>
+      <div class="fix">
+        <b>확인 순서</b>
+        <ol>
+          <li>허용 창은 TITS가 아니라 VTube Studio 화면에 표시됩니다. TITS를 실행한 뒤 VTube Studio 화면을 확인합니다. VTube Studio가 다른 창 뒤에 가려져 있을 수 있습니다.</li>
+          <li>VTube Studio 설정에서 "Start API (allow plugins)"를 켭니다. 꺼져 있으면 허용 창이 표시되지 않습니다. 켜지면 그 아래 Status에 "API started and running."이 표시됩니다.</li>
+          <li>그래도 허용 창이 표시되지 않으면 VTube Studio와 TITS를 모두 종료합니다. VTube Studio를 먼저 실행한 뒤 TITS를 실행합니다.</li>
+          <li>이전에 [Allow]를 누른 적이 있으면 허용 창은 다시 표시되지 않습니다. 이 경우 TITS를 실행한 상태에서 Status에 "Plugins connected: 1"이 표시되는지 확인합니다. 표시되면 <a href="/guide/overlay/#tits">화면·소리 가이드의 TITS 연결 순서</a> 3번부터 진행합니다.</li>
+        </ol>
+      </div>
+      <p>허용 창은 TITS와 VTube Studio를 연결할 때 표시되며, 아인의 설정과는 관계가 없습니다. 그래도 해결되지 않으면 <a href="#contact">문의</a>해 주세요.</p>
 
       <h2 id="roulette">후원 룰렛을 껐는데 돌아요 / 켜지 않았는데 돌아요</h2>
       <p class="sym">증상: 기능을 끄고 저장했는데 결과가 계속 전송되거나, 켠 적이 없는데 후원에 룰렛 결과가 전송됩니다.</p>
