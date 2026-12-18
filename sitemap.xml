@@ -8,7 +8,7 @@
   </url>
   <url>
     <loc>https://einbot.kr/guide/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://einbot.kr/guide/commands/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,13 +56,13 @@
   </url>
   <url>
     <loc>https://einbot.kr/guide/troubleshooting/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://einbot.kr/privacy.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://einbot.kr/guide/overlay/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

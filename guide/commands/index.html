@@ -50,7 +50,7 @@
       "description": "아인의 기본 명령어, 방장·매니저 전용 명령어, 내가 만든 명령어 추가 방법, 치환자, 문구·이름·대기시간 설정, 반복 공지, 디스코드 알림.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-18",
       "mainEntityOfPage": "https://einbot.kr/guide/commands/",
       "image": "https://einbot.kr/og.png?v=2",
       "author": { "@id": "https://einbot.kr/#org" },
@@ -148,11 +148,13 @@
       <div class="dn-grp">기능 창 · 화면</div>
       <a href="/guide/overlay/#chat">💬 채팅 오버레이</a>
       <a href="/guide/overlay/#alert">🔔 알림 오버레이</a>
+      <a href="/guide/overlay/#goal">🎯 후원 목표</a>
       <a href="/guide/time/#style">🎨 오버레이 꾸미기</a>
       <div class="dn-grp">기능 창 · 소리·연동</div>
       <a href="/guide/overlay/#songs">🎵 신청곡</a>
       <a href="/guide/overlay/#tts">🔊 TTS 읽어주기</a>
       <a href="/guide/overlay/#tits">🍌 TITS 던지기</a>
+      <a href="/guide/overlay/#vts">🎭 VTube Studio</a>
       <a href="/guide/overlay/#dark">🌙 다크 모드</a>
       <div class="dn-grp">기능 창 · 시청자</div>
       <a href="/guide/attendance/#attend">📋 출석부</a>
@@ -171,7 +173,7 @@
       <p class="eyebrow">명령어 가이드</p>
       <h1>치지직 채팅봇 명령어 목록과 설정 방법</h1>
       <p class="lead">기본 명령어는 설치 직후부터 사용할 수 있습니다. 새 명령어는 채팅에 <code>!명령어추가 이름 내용</code>을 입력해 만듭니다.</p>
-      <p class="meta">2026년 11월 27일 수정</p>
+      <p class="meta">2026년 12월 18일 수정</p>
 
       <div class="toc">
         <b>차례</b>
@@ -218,6 +220,25 @@
         <tr><td><code class="copy" data-copy="!출석보정 ">!출석보정 닉네임 횟수</code></td><td>시청자의 누적 출석 일수를 수정합니다. 다른 봇의 기록을 이어받을 때 사용합니다. 예: <code>!출석보정 별빛여우 152</code></td></tr>
       </table>
       </div>
+
+      <h3 id="live">방송 제목·카테고리 명령어</h3>
+      <p>설정 → 기본 명령어에서 "방송 제목·카테고리 바꾸기"를 켜면 사용할 수 있습니다(버전 2.13.0부터). 기본으로 꺼져 있습니다. 방장·채널 관리자·채팅 운영자만 사용할 수 있습니다.</p>
+      <div class="tbl">
+      <table>
+        <tr><th>명령어</th><th>하는 일</th></tr>
+        <tr><td><code class="copy" data-copy="!방제 ">!방제 새 제목</code></td><td>방송 제목을 바꿉니다. 채팅 한 줄에 입력할 수 있는 길이까지 됩니다.</td></tr>
+        <tr><td><code class="copy" data-copy="!카테고리 ">!카테고리 이름</code></td><td>저장한 카테고리로 바꿉니다. <code>!카테고리</code>만 입력하면 저장한 이름을 보여 줍니다.</td></tr>
+        <tr><td><code class="copy" data-copy="!카테고리담기 ">!카테고리담기 이름</code></td><td>치지직 스튜디오에서 선택해 둔 현재 카테고리를 그 이름으로 저장합니다. 30개까지 저장할 수 있습니다.</td></tr>
+        <tr><td><code class="copy" data-copy="!카테고리삭제 ">!카테고리삭제 이름</code></td><td>저장한 카테고리를 삭제합니다.</td></tr>
+      </table>
+      </div>
+      <ul>
+        <li>카테고리는 미리 저장한 것만 바꿀 수 있습니다. 예: 스튜디오에서 "리그 오브 레전드"를 선택 → 채팅에 <code>!카테고리담기 롤</code> → 다음부터 <code>!카테고리 롤</code>.</li>
+        <li>채팅 운영자는 치지직 스튜디오의 방송 관리 메뉴를 열 수 없습니다. 이 명령어를 켜면 채팅 운영자에게 제목과 카테고리만 맡길 수 있습니다.</li>
+        <li>같은 이름으로 내가 만든 명령어(<code>!방제</code> 등)가 있으면, 이 기능을 켠 동안 방장·채널 관리자·채팅 운영자가 입력한 것은 이 기능이 처리합니다. 시청자가 입력한 것은 전과 같이 내가 만든 명령어가 답합니다.</li>
+        <li>필요한 치지직 권한은 방송 설정 조회와 방송 설정 변경입니다. 로그인만(기본) 방식은 로그인할 때 이미 받습니다. 내 키(고급) 방식은 치지직 개발자 센터의 API Scopes에서 두 권한을 추가한 뒤 [방송 계정 변경 (다시 로그인)]을 눌러야 합니다.</li>
+        <li>"치지직에서 방송 설정 권한을 받지 못해 …"라는 답이 나오면 → <a href="/guide/troubleshooting/#livecmd">!방제·!카테고리가 안 돼요</a></li>
+      </ul>
 
       <h2 id="custom">내가 만든 명령어</h2>
       <p class="watch">▶ <a href="https://youtu.be/VMPii6UTv_Y" target="_blank" rel="noopener">영상으로 보기 (1분 34초)</a></p>

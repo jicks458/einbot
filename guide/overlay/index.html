@@ -41,7 +41,7 @@
       { "@type": "ListItem", "position": 1, "name": "아인", "item": "https://einbot.kr/" },
       { "@type": "ListItem", "position": 2, "name": "가이드", "item": "https://einbot.kr/guide/" },
       { "@type": "ListItem", "position": 3, "name": "채팅 오버레이·신청곡·알림·TTS·TITS 설정 방법", "item": "https://einbot.kr/guide/overlay/" } ] },
-    { "@type": "TechArticle", "headline": "치지직 채팅 오버레이·신청곡·알림·TTS·TITS 설정 방법", "description": "치지직 방송 화면에 채팅 오버레이와 알림 카드(알림 소리 포함)를 띄우고, 채팅으로 유튜브 신청곡을 받아 OBS에서 틀고, 구독·채팅을 TTS로 읽어 주고, VTube Studio 아바타에 TITS로 물건을 던지게 하는 방법.", "inLanguage": "ko", "datePublished": "2026-09-20", "dateModified": "2026-12-10",
+    { "@type": "TechArticle", "headline": "치지직 채팅 오버레이·신청곡·알림·TTS·TITS 설정 방법", "description": "치지직 방송 화면에 채팅 오버레이와 알림 카드(알림 소리 포함)를 띄우고, 채팅으로 유튜브 신청곡을 받아 OBS에서 틀고, 구독·채팅을 TTS로 읽어 주고, VTube Studio 아바타에 TITS로 물건을 던지게 하는 방법.", "inLanguage": "ko", "datePublished": "2026-09-20", "dateModified": "2026-12-18",
       "author": { "@type": "Person", "name": "Jicks" }, "publisher": { "@type": "Organization", "name": "아인", "logo": { "@type": "ImageObject", "url": "https://einbot.kr/img/icon-256.png" } },
       "mainEntityOfPage": "https://einbot.kr/guide/overlay/" }
   ]
@@ -115,11 +115,13 @@
       <div class="dn-grp">기능 창 · 화면</div>
       <a href="/guide/overlay/#chat">💬 채팅 오버레이</a>
       <a href="/guide/overlay/#alert">🔔 알림 오버레이</a>
+      <a href="/guide/overlay/#goal">🎯 후원 목표</a>
       <a href="/guide/time/#style">🎨 오버레이 꾸미기</a>
       <div class="dn-grp">기능 창 · 소리·연동</div>
       <a href="/guide/overlay/#songs">🎵 신청곡</a>
       <a href="/guide/overlay/#tts">🔊 TTS 읽어주기</a>
       <a href="/guide/overlay/#tits">🍌 TITS 던지기</a>
+      <a href="/guide/overlay/#vts">🎭 VTube Studio</a>
       <a href="/guide/overlay/#dark">🌙 다크 모드</a>
       <div class="dn-grp">기능 창 · 시청자</div>
       <a href="/guide/attendance/#attend">📋 출석부</a>
@@ -138,7 +140,7 @@
       <p class="eyebrow">화면·소리 가이드</p>
       <h1>치지직 채팅 오버레이&#8288;·신청곡&#8288;·알림&#8288;·TTS&#8288;·TITS 설정 방법</h1>
       <p class="lead">봇을 켠 뒤 아인 창의 [기능]&#8288;에서 화면을 선택하고 [URL&nbsp;복사]&#8288;를 누릅니다. 복사한 주소를 OBS 브라우저 소스에 붙여 넣습니다.</p>
-      <p class="meta">2026년 12월 10일 수정</p>
+      <p class="meta">2026년 12월 18일 수정</p>
 
       <div class="toc">
         <b>차례</b>
@@ -147,9 +149,11 @@
           <li><a href="#chat">채팅 오버레이</a></li>
           <li><a href="#css">공유되는 채팅 CSS 그대로 쓰기</a></li>
           <li><a href="#alert">알림 오버레이</a></li>
+          <li><a href="#goal">후원 목표</a></li>
           <li><a href="#songs">신청곡</a></li>
           <li><a href="#tts">TTS 읽어주기</a></li>
           <li><a href="#tits">TITS 던지기</a></li>
+          <li><a href="#vts">VTube Studio</a></li>
           <li><a href="#dark">다크 모드</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
         </ol>
@@ -164,7 +168,7 @@
         <li>OBS에서 소스 추가 → 브라우저를 선택하고 URL 칸에 붙여 넣습니다.</li>
         <li>폭과 높이를 화면에 안내된 권장 크기로 설정합니다. 배경은 투명합니다.</li>
       </ol>
-      <p>주소와 포트는 업데이트 후에도 바뀌지 않습니다. 신청곡·TTS·TITS, 알림 오버레이의 팔로우 카드와 알림 소리는 <b>기본으로 꺼져 있습니다.</b></p>
+      <p>주소와 포트는 업데이트 후에도 바뀌지 않습니다. 신청곡·TTS·TITS·후원 목표·VTube Studio, 알림 오버레이의 팔로우 카드와 알림 소리는 <b>기본으로 꺼져 있습니다.</b></p>
       <p class="ask">아인을 아직 설치하지 않았다면 → <a href="/guide/install/">설치 가이드</a>(5분)</p>
 
       <h2 id="chat">채팅 오버레이</h2>
@@ -215,6 +219,38 @@
       </ol>
       <img class="shot" src="/img/shots/overlay-alert-sound.png?v=280" width="420" height="427" alt="기능 창 알림 오버레이 화면 오른쪽의 알림 소리 카드 — 알림 소리 체크, 소리·들어 보기, 음량, 소리 낼 알림, 저장" loading="lazy">
       <p>후원 알림 소리는 치지직 후원 알림과 겹치므로 기본으로 꺼져 있습니다. 알림 소리는 OBS에 추가한 알림 오버레이에서 재생되며, [들어 보기]는 기능 창에서만 들립니다. 소리가 들리지 않으면 → <a href="/guide/troubleshooting/#alertsound">알림 소리가 안 나요</a></p>
+
+      <h2 id="goal">후원 목표</h2>
+      <p>후원 금액이 목표까지 얼마나 모였는지 방송 화면에 막대로 표시합니다(버전 2.13.0부터). 기본으로 꺼져 있습니다.</p>
+      <img class="shot" src="/img/shots/overlay-goal-bar.png" width="720" height="250" alt="방송 화면의 후원 목표 막대 — 왼쪽은 진행 중(320,000원 / 500,000원, 64%), 오른쪽은 목표 달성(색종이와 목표 달성 문구)" loading="lazy">
+      <h3>켜는 순서</h3>
+      <ol>
+        <li>기능 창 → 후원 목표에서 "후원 목표 사용"을 켭니다.</li>
+        <li>제목과 목표 금액을 입력하고 [저장]을 누릅니다.</li>
+        <li>화면 위의 주소를 [URL 복사]로 복사해 OBS 브라우저 소스에 넣습니다. 권장 크기는 카드 360 × 250, 띠 490 × 200입니다. 막대 위의 빈 공간에는 달성했을 때 색종이가 표시됩니다.</li>
+      </ol>
+      <h3>더하는 금액</h3>
+      <ul>
+        <li>채팅 후원과 영상 후원의 금액을 더합니다. 익명 후원도 더합니다.</li>
+        <li>구독과 구독권 선물은 더하지 않습니다.</li>
+        <li>미션 후원과 파티 후원은 자동으로 더해지지 않습니다. [금액 고치기]로 직접 맞춥니다.</li>
+        <li>후원 목표를 끈 동안 받은 후원은 더하지 않습니다.</li>
+      </ul>
+      <h3>목표를 달성하면</h3>
+      <ul>
+        <li>막대가 달성 모양으로 바뀌고 축하 문구("목표 달성")와 색종이 효과가 표시됩니다. 축하 문구는 바꿀 수 있습니다.</li>
+        <li>달성한 뒤에도 금액은 계속 더해집니다(예: 120%).</li>
+        <li>달성 소리와 채팅 알림은 기본으로 꺼져 있습니다. 필요하면 켭니다.</li>
+        <li>OBS 브라우저 소스 주소 끝에 <code>?motion=less</code>를 붙이면 색종이 없이 색과 문구만 바뀝니다.</li>
+        <li>[테스트]를 누르면 달성 모습을 한 번 표시합니다. 금액은 바뀌지 않습니다.</li>
+      </ul>
+      <h3>금액 고치기·초기화</h3>
+      <ul>
+        <li>[금액 고치기]: 지금 금액을 입력한 금액으로 바꿉니다.</li>
+        <li>[초기화]: 지금 금액을 0원으로 되돌립니다. 누르면 한 번 더 확인합니다. 자동으로 초기화되지 않습니다.</li>
+        <li>목표 금액을 지금 금액보다 높이면 달성 표시가 풀리고, 다시 달성하면 효과가 한 번 더 표시됩니다.</li>
+      </ul>
+      <p>크기·글자색·배경(어둡게·밝게·없음)·색은 <a href="/guide/time/#style">오버레이 꾸미기</a>의 전체 설정을 따릅니다. 글꼴은 후원 목표에서 따로 선택합니다.</p>
 
       <h2 id="songs">신청곡</h2>
       <p class="watch">▶ <a href="https://youtu.be/mnLjonhnV1g" target="_blank" rel="noopener">영상으로 보기 (1분 23초)</a></p>
@@ -317,6 +353,27 @@
         <li>규칙을 선택하고 [테스트 던지기]를 누르면 후원 없이 시험할 수 있습니다. 티어 나누기를 켠 규칙은 목록에서 "이름 (2티어)"를 선택해 2티어 설정을 시험합니다.</li>
         <li>TITS를 다시 실행하면 15초 이내에 자동으로 다시 연결됩니다.</li>
       </ul>
+
+      <h2 id="vts">VTube Studio</h2>
+      <p>후원·구독·구독권 선물·채팅에 맞춰 VTube Studio에 만들어 둔 단축키(표정·모션 등)를 실행합니다(버전 2.13.0부터). 기본으로 꺼져 있습니다. VTube Studio와 아인을 같은 PC에서 실행해야 합니다. TITS는 필요하지 않습니다.</p>
+      <h3>연결 순서</h3>
+      <ol>
+        <li>VTube Studio의 설정(톱니바퀴) 첫 화면을 아래로 내려 "VTube Studio Plugins" 묶음의 "API 시작(플러그인 허용)"을 켭니다. 영어 화면에서는 "Start API (allow plugins)"입니다. Port는 처음 값 8001 그대로 둡니다.</li>
+        <li>아인 기능 창 → VTube Studio에서 "VTube Studio 연동 사용"을 켭니다.</li>
+        <li>VTube Studio에 표시되는 플러그인 허용 창에서 허용을 누릅니다. 플러그인 이름은 "Ein Bot"입니다. 아인의 상태가 "연결됨"으로 바뀌면 완료된 것입니다.</li>
+        <li>허용 창을 닫았거나 거절했다면 아인에서 [연결 허용 받기]를 누릅니다.</li>
+      </ol>
+      <h3>규칙</h3>
+      <ul>
+        <li>[+ 규칙 추가]로 규칙을 만들고 조건(후원·구독·구독권 선물·채팅)과 단축키를 선택한 뒤 [저장]을 누릅니다.</li>
+        <li>후원: 금액이 범위 안에 있고, 키워드를 적었다면 메시지에 그 말이 있을 때 실행합니다.</li>
+        <li>채팅: 키워드가 반드시 있어야 합니다.</li>
+        <li>대기(초): 같은 규칙이 다시 실행되기까지 기다리는 시간입니다.</li>
+        <li>단축키 목록은 VTube Studio에서 지금 불러온 모델의 것입니다. 모델을 바꾸면 [단축키 새로고침]을 누릅니다.</li>
+        <li>규칙을 선택하고 [테스트 실행]을 누르면 후원 없이 시험할 수 있습니다.</li>
+        <li>허용은 한 번만 받으면 됩니다. 아인이나 VTube Studio를 다시 실행하면 자동으로 다시 연결됩니다.</li>
+      </ul>
+      <p>TITS와 함께 쓸 때: 두 기능은 따로 동작합니다. 같은 후원에 TITS 던지기와 VTube Studio 단축키가 모두 실행될 수 있습니다. 연결되지 않으면 → <a href="/guide/troubleshooting/#vts">VTube Studio 연동이 연결되지 않아요</a></p>
 
       <h2 id="dark">다크 모드</h2>
       <p>아인 창 오른쪽 아래의 [다크 모드]를 누르면 아인 창과 설정·기능·초기 설정 창이 함께 어두운 화면으로 바뀝니다. 다시 누르면([라이트 모드]) 밝은 화면으로 돌아갑니다. 방송 화면 오버레이에는 적용되지 않습니다.</p>
