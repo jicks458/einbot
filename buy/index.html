@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin"><!-- 주문 확인 주소(주문번호)가 다른 쪽 · 방문 통계로 넘어가지 않게 -->
+<title>아인 이용권 구매</title>
+<meta name="description" content="치지직 채팅봇 아인의 이용권을 구매합니다. 채널을 확인하고 결제하면 이용 기간이 바로 추가됩니다.">
+<link rel="canonical" href="https://einbot.kr/buy/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root { --green:#00C793; --green-ink:#077A55; --green-soft:#E8FAF3; --bg:#F7F9FB; --card:#FFFFFF; --line:#E5E9F0; --line-strong:#CBD3DF; --text:#111827; --muted:#6B7280; --danger:#B42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","맑은 고딕",system-ui,sans-serif; line-height:1.6; font-size:16px; -webkit-font-smoothing:antialiased; }
+  a { color:var(--green-ink); }
+  .wrap { max-width:1000px; margin:0 auto; padding:0 20px 72px; }
+  header { padding:24px 0 6px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--text); text-decoration:none; }
+  .back { font-size:14px; color:var(--muted); text-decoration:none; }
+  .back:hover { color:var(--text); }
+  h1 { font-size:26px; margin:22px 0 4px; letter-spacing:-0.3px; }
+  .lead { margin:0 0 22px; color:var(--muted); font-size:15px; word-break:keep-all; }
+  .grid { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr); gap:20px; align-items:start; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .card + .card { margin-top:14px; }
+  .step { display:flex; align-items:center; gap:10px; margin:0 0 14px; font-size:17px; font-weight:700; }
+  .num { width:24px; height:24px; border-radius:50%; background:var(--text); color:#fff; font-size:13px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .opts { display:grid; gap:10px; }
+  .opt { display:flex; align-items:center; gap:12px; padding:14px 16px; border:1.5px solid var(--line); border-radius:12px; cursor:pointer; background:#fff; transition:border-color .12s, background .12s; }
+  .opt:hover { border-color:var(--line-strong); }
+  .opt input { accent-color:var(--green-ink); width:18px; height:18px; margin:0; flex:none; }
+  .opt.on { border-color:var(--green-ink); background:var(--green-soft); }
+  .opt .t { font-weight:700; }
+  .opt .s { color:var(--muted); font-size:13.5px; }
+  .opt .p { margin-left:auto; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  label.f { display:block; font-size:14px; font-weight:600; margin:0 0 6px; }
+  .in { width:100%; height:48px; padding:0 14px; border:1.5px solid var(--line); border-radius:10px; font:inherit; color:var(--text); background:#fff; }
+  .in:focus { outline:none; border-color:var(--green-ink); box-shadow:0 0 0 3px rgba(7,122,85,.12); }
+  .in.bad { border-color:var(--danger); }
+  .row { display:flex; gap:8px; }
+  .row .in { flex:1; min-width:0; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .field + .field, .two + .field { margin-top:12px; }
+  .hint { margin:8px 0 0; font-size:13.5px; color:var(--muted); word-break:keep-all; }
+  .err { margin:8px 0 0; font-size:13.5px; color:var(--danger); word-break:keep-all; }
+  .btn { height:48px; padding:0 18px; border-radius:10px; border:1.5px solid var(--line-strong); background:#fff; color:var(--text); font:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .btn:hover { background:#F3F5F8; }
+  .btn:disabled { opacity:.5; cursor:default; }
+  .btn.pay { width:100%; height:54px; border:0; background:var(--green-ink); color:#fff; font-size:17px; border-radius:12px; }
+  .btn.pay:hover { background:#066647; }
+  .btn.pay:disabled { background:#A9B4C0; opacity:1; }
+  .chan { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px solid var(--green-ink); background:var(--green-soft); border-radius:12px; }
+  .chan img, .chan .ph { width:44px; height:44px; border-radius:50%; object-fit:cover; background:#D9E1EA; flex:none; }
+  .chan .n { font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .chan .d { font-size:13.5px; color:var(--green-ink); }
+  .chan .btn { margin-left:auto; height:38px; padding:0 12px; font-size:14px; }
+  .sum { position:sticky; top:16px; }
+  .sum h2 { font-size:17px; margin:0 0 14px; }
+  .line { display:flex; justify-content:space-between; gap:12px; padding:7px 0; font-size:15px; }
+  .line span:first-child { color:var(--muted); flex:none; }
+  .line span:last-child { text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+  .total { display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--line); margin-top:10px; padding-top:16px; }
+  .total .k { font-weight:700; }
+  .total .v { font-size:28px; font-weight:800; letter-spacing:-0.5px; font-variant-numeric:tabular-nums; }
+  .vat { text-align:right; font-size:12.5px; color:var(--muted); margin:0 0 16px; }
+  .agree { display:flex; gap:10px; align-items:flex-start; font-size:14px; margin:0 0 10px; cursor:pointer; word-break:keep-all; }
+  .agree input { accent-color:var(--green-ink); width:18px; height:18px; margin:2px 0 0; flex:none; }
+  .note { margin:12px 0 0; font-size:13px; color:var(--muted); word-break:keep-all; }
+  details.refund { margin-top:14px; border-top:1px solid var(--line); padding-top:12px; font-size:13.5px; color:#374151; }
+  details.refund summary { cursor:pointer; font-weight:600; color:var(--text); }
+  details.refund ul { padding-left:18px; margin:8px 0 0; }
+  details.refund li { margin:4px 0; word-break:keep-all; }
+  .banner { margin:0 0 16px; padding:12px 16px; border-radius:12px; background:#FFF7E6; border:1px solid #F5D9A0; font-size:14px; word-break:keep-all; }
+  .state { max-width:560px; margin:36px auto 0; text-align:center; }
+  .state .ico { width:60px; height:60px; border-radius:50%; margin:0 auto 14px; display:flex; align-items:center; justify-content:center; background:var(--green-soft); color:var(--green-ink); font-size:30px; font-weight:800; }
+  .state .ico.warn { background:#FEF3F2; color:var(--danger); }
+  .state h2 { font-size:22px; margin:0 0 6px; }
+  .state p { color:#374151; margin:6px 0; word-break:keep-all; }
+  .state .card { text-align:left; margin-top:20px; }
+  .state .acts { margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .state .acts a.btn { display:inline-flex; align-items:center; text-decoration:none; }
+  .spin { width:34px; height:34px; border:3px solid var(--line); border-top-color:var(--green-ink); border-radius:50%; margin:0 auto 16px; animation:sp 0.9s linear infinite; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:13.5px; }
+  .line span.mono { white-space:normal; overflow-wrap:anywhere; text-overflow:clip; } /* 주문번호는 좁은 화면에서도 끝까지 보이게 줄을 바꾼다 */
+  .rf { max-width:560px; margin:18px auto 0; text-align:left; font-size:14px; color:#374151; }
+  .rf summary { cursor:pointer; color:var(--muted); text-align:center; }
+  .rf .box { margin-top:12px; padding:18px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+  .rf label.f { display:block; font-weight:600; margin:10px 0 6px; }
+  .rf select, .rf textarea { width:100%; box-sizing:border-box; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; background:#fff; }
+  .rf textarea { min-height:72px; resize:vertical; }
+  .rf ul { padding-left:18px; margin:8px 0 0; } .rf li { margin:4px 0; word-break:keep-all; }
+  .rf .ok { margin-top:12px; padding:14px 16px; border-radius:12px; background:var(--green-soft); color:#065F46; word-break:keep-all; }
+  [hidden] { display:none !important; }
+  .alt { margin:22px 0 0; text-align:center; font-size:13px; color:var(--muted); } .alt a { color:var(--muted); }
+  .receipt h3 { font-size:15px; margin:0 0 8px; }
+  .receipt ul { padding-left:18px; margin:12px 0 0; font-size:13px; color:#374151; }
+  .receipt li { margin:5px 0; word-break:keep-all; }
+  @media print { .noprint, header a:last-child, footer p:first-child { display:none !important; } body { background:#fff; } .state { margin-top:0; } }
+  footer { border-top:1px solid var(--line); margin-top:48px; padding-top:22px; color:var(--muted); font-size:13px; }
+  footer .biz { font-size:12.5px; line-height:1.7; color:var(--muted); word-break:keep-all; overflow-wrap:anywhere; } footer .biz [data-biz="phone"], footer .biz [data-biz="biz-no"], footer .biz [data-biz="report-no"] { white-space:nowrap; }
+  @media (max-width:820px) { .grid { grid-template-columns:1fr; } .sum { position:static; } h1 { font-size:23px; } .two { grid-template-columns:1fr; } .card { padding:18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">
+      <svg width="30" height="30" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00FFA3"/><stop offset="1" stop-color="#00C793"/></linearGradient></defs>
+        <rect x="11.5" y="11.5" width="233" height="233" rx="61" fill="url(#g)"/>
+        <rect x="56.5" y="61.5" width="143" height="102" rx="26" fill="#fff"/>
+        <polygon points="88,160 129,160 88,192" fill="#fff"/>
+        <circle cx="90.9" cy="112.5" r="16" fill="#0A1E1C"/><circle cx="128" cy="112.5" r="16" fill="#0A1E1C"/><circle cx="165.1" cy="112.5" r="16" fill="#0A1E1C"/>
+        <line x1="80.9" y1="112.5" x2="100.9" y2="112.5" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="128" y1="102.5" x2="128" y2="122.5" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="157.6" y1="120" x2="172.6" y2="105" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      아인
+    </a>
+    <a class="back" href="/">아인 홈으로</a>
+  </header>
+
+  <!-- 불러오는 중 -->
+  <section id="v-load" class="state"><div class="spin"></div><p>구매 페이지를 불러오고 있습니다.</p><noscript><p>이 페이지는 자바스크립트를 켜야 이용할 수 있습니다. 문의: einbot.help@gmail.com</p></noscript></section>
+
+  <!-- 직접 결제가 꺼져 있을 때 -->
+  <section id="v-off" class="state" hidden>
+    <h2 id="off-title">이용권 구매 안내</h2>
+    <p id="off-msg">지금은 스마트스토어에서 이용권을 구매할 수 있습니다.</p>
+    <div class="acts" id="off-acts"><a class="btn pay" style="width:auto;padding:0 24px" href="https://smartstore.naver.com/einbot" rel="noopener">스마트스토어에서 이용권 구매</a></div>
+    <p class="note">이용권 가격과 이용 기간은 <a href="/#price">가격 안내</a>에서 확인할 수 있습니다.</p>
+  </section>
+
+  <!-- 구매 -->
+  <main id="v-form" hidden>
+    <h1>이용권 구매</h1>
+    <p class="lead">결제가 완료되면 선택한 채널에 이용 기간이 바로 추가됩니다. 주문번호나 코드를 입력할 필요가 없습니다.</p>
+    <div id="test-banner" class="banner" hidden>지금은 결제 시험 중입니다. 지정된 채널만 결제할 수 있습니다.</div>
+    <div class="grid">
+      <div>
+        <section class="card">
+          <h2 class="step"><span class="num">1</span>이용권 선택</h2>
+          <div class="opts" id="products" role="radiogroup" aria-label="이용권 선택"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="step"><span class="num">2</span>이용할 채널</h2>
+          <div id="chan-in">
+            <label class="f" for="channel">이용권을 받을 치지직 채널 주소</label>
+            <div class="row">
+              <input class="in" id="channel" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="주소를 붙여 넣어 주세요">
+              <button class="btn" id="chan-check" type="button">채널 확인</button>
+            </div>
+            <p class="hint">내 채널 주소는 <a href="https://studio.chzzk.naver.com/" target="_blank" rel="noopener">치지직 스튜디오</a>의 주소창에서 복사할 수 있습니다.</p>
+            <p class="err" id="chan-err" role="alert" hidden></p>
+          </div>
+          <div class="chan" id="chan-ok" hidden>
+            <img id="chan-img" alt="" hidden><span class="ph" id="chan-ph"></span>
+            <div style="min-width:0"><div class="n" id="chan-name"></div><div class="d">이 채널에 이용 기간이 추가됩니다.</div></div>
+            <button class="btn" id="chan-change" type="button">변경</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="step"><span class="num">3</span>구매자 정보</h2>
+          <div class="two">
+            <div><label class="f" for="name">이름</label><input class="in" id="name" type="text" autocomplete="name" maxlength="30"></div>
+            <div><label class="f" for="phone">휴대전화 번호</label><input class="in" id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13"></div>
+          </div>
+          <div class="field"><label class="f" for="email">이메일</label><input class="in" id="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="80"></div>
+          <p class="hint">입력한 정보는 결제 처리를 위해 결제대행사(KG이니시스)에 전달되며, 운영자 서버에는 저장하지 않습니다. 자세한 내용은 <a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a> 4항에서 확인할 수 있습니다.</p>
+        </section>
+
+        <section class="card">
+          <h2 class="step"><span class="num">4</span>결제수단</h2>
+          <div class="opts" id="methods" role="radiogroup" aria-label="결제수단"></div>
+        </section>
+      </div>
+
+      <aside class="card sum" aria-label="주문 요약">
+        <h2>주문 요약</h2>
+        <div class="line"><span>상품</span><span id="s-name">-</span></div>
+        <div class="line"><span>이용 기간</span><span id="s-days">-</span></div>
+        <div class="line"><span>채널</span><span id="s-chan">채널을 확인해 주세요</span></div>
+        <div class="line"><span>결제수단</span><span id="s-method">-</span></div>
+        <div class="total"><span class="k">총 결제 금액</span><span class="v" id="s-total">-</span></div>
+        <p class="vat">부가가치세 포함</p>
+        <label class="agree"><input type="checkbox" id="agree1"><span>[필수] 주문 내용과 <a href="/terms.html" target="_blank" rel="noopener">이용약관</a>, 환불 안내를 확인하였으며 결제에 동의합니다.</span></label>
+        <button class="btn pay" id="pay" type="button" disabled>결제하기</button>
+        <p class="err" id="pay-err" role="alert" hidden></p>
+        <p class="note">이미 시작된 날의 이용분은 청약철회가 제한됩니다. 처음이라면 30일 무료 체험으로 먼저 이용해 보시기 바랍니다.</p>
+        <details class="refund">
+          <summary>환불 안내</summary>
+          <ul>
+            <li>이용 기간이 시작되기 전에는 전액 환불됩니다.</li>
+            <li>이용 기간 시작일부터 7일 이내에는 이용하지 않은 기간의 금액이 환불됩니다.</li>
+            <li>7일이 지난 후에도 언제든지 해지할 수 있습니다. 이용한 기간의 이용료를 뺀 남은 금액에서 10%를 공제한 후 환불됩니다.</li>
+            <li>선물한 이용권의 환불은 결제한 분에게 진행되며, 해당 채널의 이용 기간이 줄어듭니다.</li>
+            <li>미성년자가 법정대리인의 동의 없이 결제한 경우 본인 또는 법정대리인이 결제를 취소할 수 있습니다.</li>
+            <li>환불은 결제 완료 화면(주문 확인 페이지)의 [환불 신청]에서 신청할 수 있으며, <a href="mailto:einbot.help@gmail.com">einbot.help@gmail.com</a> 으로도 신청할 수 있습니다. 자세한 기준은 <a href="/terms.html" target="_blank" rel="noopener">이용약관</a> 4항에서 확인할 수 있습니다.</li>
+          </ul>
+        </details>
+        <details class="refund">
+          <summary>상품 정보</summary>
+          <ul>
+            <li>공급자: 아인 (판매자 정보는 페이지 하단에 있습니다)</li>
+            <li>이용 조건·기간: 선택한 치지직 채널에서 31일·92일·184일 동안 아인의 모든 기능을 이용할 수 있습니다.</li>
+            <li>제공 방식·시기: 결제가 완료되면 즉시 채널에 이용 기간이 추가됩니다. 무료 체험이나 이용 기간이 남아 있으면 그 기간이 끝난 뒤에 이어서 시작됩니다.</li>
+            <li>이용 환경: Windows 10 또는 Windows 11 PC, 인터넷 연결, 치지직 계정이 필요합니다.</li>
+            <li>청약철회 제한: 이미 시작된 날의 이용분은 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호에 따라 청약철회가 제한됩니다. 이를 대신하여 30일 무료 체험을 제공합니다.</li>
+            <li>환불 기한: 환불 신청일부터 3영업일 이내에 결제를 취소하여 환불하며(카드 환불 완료까지는 취소일부터 3~5영업일), 늦어지면 연 15%의 지연배상금을 더하여 지급합니다.</li>
+            <li>추가 비용은 없으며, 결제 금액에는 부가가치세가 포함되어 있습니다.</li>
+            <li>문의: <a href="mailto:einbot.help@gmail.com">einbot.help@gmail.com</a> 또는 페이지 하단의 전화번호</li>
+          </ul>
+        </details>
+      </aside>
+    </div>
+    <!-- 스마트스토어 판매를 멈추면(11/13 G13 · 12/18 「나중에 뺄 거지?」): 아래 한 줄 + 위 v-off 화면의 스마트스토어 글 · 단추(문의 안내로) + 홈 index.html 의 sameAs · FAQ 환불 글 · 하단 링크. 약관 · 처리방침의 스마트스토어 조항은 기존 구매자 때문에 개정 절차로 따로 -->
+    <p class="alt">스마트스토어에서도 구매할 수 있습니다. <a href="https://smartstore.naver.com/einbot" target="_blank" rel="noopener">스마트스토어에서 구매</a></p>
+  </main>
+
+  <!-- 결제 확인 중 -->
+  <section id="v-wait" class="state" hidden><div class="spin"></div><h2>결제를 확인하고 있습니다</h2><p>잠시만 기다려 주세요. 이 창을 닫지 마세요.</p></section>
+
+  <!-- 결제 완료 -->
+  <section id="v-done" class="state" hidden>
+    <div class="ico" aria-hidden="true">✓</div>
+    <h2>결제가 완료되었습니다</h2>
+    <p id="d-lead">이용 기간이 추가되었습니다.</p>
+    <div class="card">
+      <div class="line"><span>상품</span><span id="d-name">-</span></div>
+      <div class="line"><span>추가된 이용 기간</span><span id="d-days">-</span></div>
+      <div class="line"><span>주문번호</span><span class="mono" id="d-id">-</span></div>
+    </div>
+    <p class="note noprint">아인을 실행 중이라면 봇을 다시 시작해 주세요. 이용 기간이 자동으로 적용됩니다.<br>이 페이지 주소를 보관하면 주문 내용을 다시 확인할 수 있습니다.</p>
+    <div class="card receipt">
+      <h3>구매 확인서</h3>
+      <div class="line"><span>결제일</span><span id="d-date">-</span></div>
+      <div class="line"><span>결제 금액</span><span id="d-amount">-</span></div>
+      <ul>
+        <li>제공 시기: 결제 완료 즉시 채널에 이용 기간이 추가되었습니다. 무료 체험이나 이용 기간이 남아 있으면 그 기간이 끝난 뒤에 이어서 시작됩니다.</li>
+        <li>청약철회·환불: 이용 기간이 시작되기 전에는 전액, 시작일부터 7일 이내에는 이용하지 않은 기간의 금액을 환불합니다. 7일이 지난 후에는 이용한 기간의 이용료를 뺀 남은 금액에서 10%를 공제하고 환불합니다. 이미 시작된 날의 이용분은 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호에 따라 청약철회가 제한됩니다.</li>
+        <li>신청 방법: 이 페이지의 [환불 신청] 또는 einbot.help@gmail.com. 신청일부터 3영업일 이내에 결제를 취소하여 결제하신 수단으로 환불하며(카드 환불 완료까지는 취소일부터 3~5영업일), 늦어지면 연 15%의 지연배상금을 더하여 지급합니다.</li>
+        <li>미성년자가 법정대리인의 동의 없이 결제한 경우 본인 또는 법정대리인이 계약을 취소할 수 있습니다.</li>
+        <li>판매자 정보는 이 페이지 하단에 있습니다. 그 밖의 내용은 이용약관(einbot.kr/terms.html)에 따릅니다.</li>
+      </ul>
+    </div>
+    <div class="acts noprint"><button class="btn" id="d-print" type="button">인쇄 · PDF로 저장</button><a class="btn" href="/">아인 홈으로</a></div>
+    <details class="rf noprint" id="rf">
+      <summary>환불 신청</summary>
+      <div class="box">
+        <div id="rf-form">
+          <ul>
+            <li>이용 기간이 시작되기 전에는 전액 환불됩니다.</li>
+            <li>이용 기간 시작일부터 7일 이내에는 이용하지 않은 기간의 금액이 환불됩니다.</li>
+            <li>7일이 지난 후에는 이용한 기간의 이용료를 뺀 남은 금액에서 10%를 공제한 후 환불됩니다.</li>
+            <li>환불되면 이 주문으로 추가된 이용 기간 중 남은 기간이 채널에서 차감됩니다.</li>
+          </ul>
+          <label class="f" for="rf-reason">환불 사유</label>
+          <select id="rf-reason">
+            <option value="change">단순 변심</option>
+            <option value="mistake">잘못 구매함(상품·채널 선택 오류)</option>
+            <option value="problem">이용에 문제가 있음</option>
+            <option value="other">기타</option>
+          </select>
+          <label class="f" for="rf-note">전달할 내용 (선택)</label>
+          <textarea id="rf-note" maxlength="300" placeholder="개인정보(계좌번호·주민등록번호 등)는 적지 마세요."></textarea>
+          <p class="hint">신청일부터 3영업일 이내에 결제를 취소하여 결제하신 수단으로 환불합니다. 환불 금액은 <a href="/terms.html" target="_blank" rel="noopener">이용약관</a> 4항에 따라 계산합니다.</p>
+          <p class="err" id="rf-err" role="alert" hidden></p>
+          <button class="btn" id="rf-send" type="button">환불 신청하기</button>
+        </div>
+        <div class="ok" id="rf-ok" role="status" hidden></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 결제 실패 · 확인 지연 · 취소됨 -->
+  <section id="v-fail" class="state" hidden>
+    <div class="ico warn" aria-hidden="true">!</div>
+    <h2 id="f-title">결제가 완료되지 않았습니다</h2>
+    <p id="f-msg"></p>
+    <div class="card" id="f-card" hidden><div class="line"><span>주문번호</span><span class="mono" id="f-id">-</span></div></div>
+    <div class="acts"><a class="btn" id="f-retry" href="/buy/">다시 시도</a><a class="btn" href="mailto:einbot.help@gmail.com">문의하기</a></div>
+  </section>
+
+  <footer>
+    <p><a href="/">← 아인 홈으로</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+    <p class="biz">상호 아인 · 대표자 <span data-biz="owner">박다니엘</span> · 사업자등록번호 <span data-biz="biz-no">107-28-94972</span> · 주소 <span data-biz="address">대구광역시 수성구 노변로 55, 105동 602호(노변동, 수성월드메르디앙)</span> · 전화 <span data-biz="phone">053-268-5700</span> · 메일 <a href="mailto:einbot.help@gmail.com">einbot.help@gmail.com</a><span data-biz-group="report"> · 통신판매업 신고 <span data-biz="report-no">2026-대구수성구-1485</span><span data-biz-group="report-agency"> (<span data-biz="report-agency">대구광역시 수성구청</span>)</span></span></p>
+    <p>아인은 개인이 개발한 프로그램으로, 네이버(주) 및 치지직의 공식 서비스가 아닙니다. "치지직"은 네이버(주)의 상표입니다.</p>
+  </footer>
+</div>
+
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://ein-license.ein-server.workers.dev';
+  var HERE = 'https://einbot.kr/buy/';
+  var $ = function (id) { return document.getElementById(id); };
+  var views = ['v-load', 'v-off', 'v-form', 'v-wait', 'v-done', 'v-fail'];
+  var show = function (id) { views.forEach(function (v) { $(v).hidden = v !== id; }); window.scrollTo(0, 0); };
+  var won = function (n) { return Number(n).toLocaleString('ko-KR') + '원'; };
+  var METHODS = { CARD: { t: '신용·체크카드', s: 'KG이니시스 결제창에서 결제합니다.' } };
+  var cfg = null, product = null, method = 'CARD', channel = null, busy = false;
+
+  function api(path, body) {
+    var opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+    // 서버가 연결만 받고 답하지 않으면 화면이 「불러오는 중」에서 멈추므로 20초 뒤 끊는다 — 끊기면 통신 오류와 같은 길(지연 안내 · 다시 확인)로 간다
+    var ac = typeof AbortController === 'function' ? new AbortController() : null, timer = ac ? setTimeout(function () { ac.abort(); }, 20000) : 0;
+    if (ac) opt.signal = ac.signal;
+    var end = function () { if (timer) clearTimeout(timer); };
+    return fetch(API + path, opt).then(function (r) { return r.json().then(function (j) { end(); j._http = r.status; return j; }, function () { end(); return { ok: false, _http: r.status }; }); }, function (e) { end(); throw e; });
+  }
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+
+  var ID_RE = /^e-\d{6}-m[136]-[0-9a-f]{10}-[0-9a-f]{12}$/;
+  var BUY = { href: '/buy/', text: '이용권 구매' };
+  function fail(title, msg, id, retry) { // retry: { href, text } — 없으면 구매 화면으로 「다시 시도」
+    $('f-title').textContent = title; $('f-msg').textContent = msg;
+    $('f-card').hidden = !id; if (id) $('f-id').textContent = id;
+    $('f-retry').setAttribute('href', retry ? retry.href : '/buy/'); $('f-retry').textContent = retry ? retry.text : '다시 시도';
+    show('v-fail');
+  }
+  var kdate = function (ms) { var d = new Date(Number(ms) + 9 * 3600000); return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일'; };
+  var orderId = null;
+  function refundShown(at) { // 환불 신청이 접수된 주문
+    $('rf-form').hidden = true; $('rf').open = true;
+    $('rf-ok').hidden = false;
+    $('rf-ok').textContent = '환불 신청이 접수되었습니다(' + kdate(at) + '). 신청일부터 3영업일 이내에 결제를 취소하여 결제하신 수단으로 환불합니다.';
+  }
+  function sendRefund() {
+    if (!orderId || $('rf-send').disabled) return;
+    $('rf-send').disabled = true; $('rf-err').hidden = true;
+    api('/pay/refund', { paymentId: orderId, reason: $('rf-reason').value, note: $('rf-note').value }).then(function (j) {
+      $('rf-send').disabled = false;
+      if (j.ok && j.state === 'requested') return refundShown(j.refundAt);
+      if (j.ok && j.state === 'cancelled') return fail('취소된 결제입니다', '이 주문은 결제가 취소되어 환불 처리되었습니다.', orderId, BUY);
+      $('rf-err').textContent = j.error || '환불 신청을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.'; $('rf-err').hidden = false;
+    }, function () {
+      $('rf-send').disabled = false;
+      $('rf-err').textContent = '환불 신청을 접수하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.'; $('rf-err').hidden = false;
+    });
+  }
+  var PRICES = { m1: { amount: 2900 }, m3: { amount: 7900 }, m6: { amount: 14900 } }; // 판매를 멈춘 동안(상품 목록이 오지 않을 때) 구매 확인서에 쓰는 값
+  function done(id, name, days, refundAt, paidAt, amount) {
+    orderId = id;
+    if (refundAt) refundShown(refundAt);
+    $('d-name').textContent = name || '-'; $('d-days').textContent = days ? days + '일' : '-'; $('d-id').textContent = id;
+    var pm = /^e-(\d{2})(\d{2})(\d{2})-(m\d)-/.exec(id) || [];
+    $('d-date').textContent = paidAt ? kdate(paidAt) : (pm[1] ? '20' + pm[1] + '년 ' + Number(pm[2]) + '월 ' + Number(pm[3]) + '일' : '-');
+    var pr = (cfg && cfg.products || []).filter(function (x) { return x.id === pm[4]; })[0] || PRICES[pm[4]];
+    $('d-amount').textContent = amount ? won(amount) + ' (부가가치세 포함)' : pr ? won(pr.amount) + ' (부가가치세 포함)' : '-'; // 서버 기록의 결제 금액이 먼저
+    try { history.replaceState(null, '', '/buy/?o=' + encodeURIComponent(id)); sessionStorage.removeItem('ein-buy'); } catch (e) { /* 그대로 */ }
+    show('v-done');
+  }
+
+  // 결제 확인 — 서버가 결제대행사에 직접 물어 확인한다. 잠깐 늦을 수 있어 몇 번 다시 묻는다
+  function confirmPay(id, ch) {
+    show('v-wait');
+    // 확인 중에 새로 고치거나 다시 열어도 이 주문을 이어서 확인하게 주소에 주문번호를 둔다(PC 결제창은 주소가 바뀌지 않으므로)
+    try { history.replaceState(null, '', '/buy/?paymentId=' + encodeURIComponent(id)); } catch (e) { /* 그대로 */ }
+    var again = { href: '/buy/?paymentId=' + encodeURIComponent(id), text: '다시 확인' };
+    var tries = 0;
+    function once() {
+      tries++;
+      return api('/pay/complete', { paymentId: id, channel: ch || undefined }).then(function (j) {
+        if (j.ok && j.state === 'credited') return done(id, j.name, j.days, 0, j.paidAt, j.amount);
+        if (j.state === 'cancelled') return fail('취소된 결제입니다', '이 주문은 결제가 취소되었습니다.', id, BUY);
+        if ((j.state === 'pending' || j.retry || j.state === 'READY' || j.state === 'PENDING' || j.state === 'PAY_PENDING') && tries < 12) return sleep(2500).then(once);
+        if (j.state === 'none' || j.state === 'FAILED' || j.state === 'READY') return fail('결제가 완료되지 않았습니다', '결제가 진행되지 않았습니다. 다시 시도해 주세요.', id);
+        if (j._http === 400 || j._http === 403 || j._http === 409) return fail('주문을 확인하지 못했습니다', '결제가 승인되었다면 아래 주문번호와 함께 문의해 주세요.', id, again); // 기다려도 추가되지 않는 답
+        return fail('결제 확인이 지연되고 있습니다', '결제가 승인되었다면 이용 기간은 잠시 후 자동으로 추가됩니다. 계속 추가되지 않으면 아래 주문번호와 함께 문의해 주세요.', id, again);
+      }, function () {
+        if (tries < 12) return sleep(2500).then(once);
+        return fail('결제 확인이 지연되고 있습니다', '네트워크 연결을 확인한 후 [다시 확인]을 눌러 주세요. 결제가 승인되었다면 이용 기간은 자동으로 추가됩니다.', id, again);
+      });
+    }
+    return once();
+  }
+
+  function summary() {
+    var p = product && cfg.products.filter(function (x) { return x.id === product; })[0];
+    $('s-name').textContent = p ? p.name : '-';
+    $('s-days').textContent = p ? p.days + '일' : '-';
+    $('s-total').textContent = p ? won(p.amount) : '-';
+    $('s-method').textContent = METHODS[method] ? METHODS[method].t : '-';
+    $('s-chan').textContent = channel ? channel.name : '채널을 확인해 주세요';
+    $('pay').textContent = p ? won(p.amount) + ' 결제하기' : '결제하기';
+    $('pay').disabled = busy || !(p && channel && $('agree1').checked);
+  }
+  function radios(box, items, cur, onPick) {
+    box.textContent = '';
+    items.forEach(function (it) {
+      var l = document.createElement('label'); l.className = 'opt' + (it.id === cur ? ' on' : '');
+      var i = document.createElement('input'); i.type = 'radio'; i.name = box.id; i.value = it.id; i.checked = it.id === cur;
+      var d = document.createElement('div'); var t = document.createElement('div'); t.className = 't'; t.textContent = it.t; d.appendChild(t);
+      if (it.s) { var s = document.createElement('div'); s.className = 's'; s.textContent = it.s; d.appendChild(s); }
+      l.appendChild(i); l.appendChild(d);
+      if (it.p) { var p = document.createElement('div'); p.className = 'p'; p.textContent = it.p; l.appendChild(p); }
+      i.addEventListener('change', function () { [].forEach.call(box.children, function (c) { c.classList.toggle('on', c === l); }); onPick(it.id); });
+      box.appendChild(l);
+    });
+  }
+  function drawForm() {
+    var per = function (p) { var m = Math.round(p.days / 30.6); return m > 1 ? '월 약 ' + won(Math.round(p.amount / m)) + ' · ' + p.days + '일' : p.days + '일'; };
+    radios($('products'), cfg.products.map(function (p) { return { id: p.id, t: p.name.replace('아인 이용권 ', ''), s: per(p), p: won(p.amount) }; }), product, function (id) { product = id; summary(); });
+    radios($('methods'), Object.keys(METHODS).map(function (k) { return { id: k, t: METHODS[k].t, s: METHODS[k].s }; }), method, function (id) { method = id; summary(); });
+    summary();
+  }
+
+  var chanId = function (v) { var m = /[0-9a-f]{32}/i.exec(String(v || '')); return m ? m[0].toLowerCase() : ''; };
+  function chanErr(msg) { $('chan-err').textContent = msg || ''; $('chan-err').hidden = !msg; $('channel').classList.toggle('bad', !!msg); }
+  function checkChannel() {
+    var id = chanId($('channel').value);
+    if (!id) return chanErr('채널 주소가 올바르지 않습니다. 치지직 채널 페이지의 주소를 그대로 붙여 넣어 주세요.');
+    chanErr(''); $('chan-check').disabled = true; $('chan-check').textContent = '확인 중';
+    api('/pay/channel?c=' + id).then(function (j) {
+      if (!j.ok) return chanErr(j.error || '채널 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      channel = { id: j.channel, name: j.name || '이름 없는 채널' };
+      $('chan-name').textContent = channel.name;
+      var img = $('chan-img'); if (j.image) { img.src = j.image; img.hidden = false; $('chan-ph').hidden = true; } else { img.hidden = true; $('chan-ph').hidden = false; }
+      $('chan-in').hidden = true; $('chan-ok').hidden = false; summary();
+    }, function () { chanErr('채널 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'); })
+      .then(function () { $('chan-check').disabled = false; $('chan-check').textContent = '채널 확인'; });
+  }
+
+  function payErr(msg) { $('pay-err').textContent = msg || ''; $('pay-err').hidden = !msg; }
+  function buyer() {
+    var name = $('name').value.trim(), phone = $('phone').value.replace(/\D/g, ''), email = $('email').value.trim();
+    var bad = null;
+    if (name.length < 2) bad = ['name', '이름을 입력해 주세요.'];
+    else if (!/^01[016789]\d{7,8}$/.test(phone)) bad = ['phone', '휴대전화 번호를 정확히 입력해 주세요.'];
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad = ['email', '이메일 주소를 정확히 입력해 주세요.'];
+    ['name', 'phone', 'email'].forEach(function (k) { $(k).classList.toggle('bad', !!bad && bad[0] === k); });
+    if (bad) { payErr(bad[1]); $(bad[0]).focus(); return null; }
+    return { fullName: name, phoneNumber: phone, email: email };
+  }
+  function pay() {
+    if (busy) return;
+    var cust = buyer(); if (!cust) return;
+    if (!window.PortOne) return payErr('결제 모듈을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도해 주세요.');
+    payErr(''); busy = true; summary();
+    var order, ch = channel.id; // 결제를 시작한 때의 채널 — 결제창이 떠 있는 동안 화면의 채널을 바꿔도 이 값으로 확인한다
+    api('/pay/start', { product: product, channel: ch }).then(function (j) {
+      if (!j.ok) { var er = new Error(j.error || '주문을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.'); er.user = true; throw er; }
+      order = j;
+      try { sessionStorage.setItem('ein-buy', JSON.stringify({ id: j.paymentId, ch: ch })); } catch (e) { /* 그대로 */ }
+      return window.PortOne.requestPayment({
+        storeId: cfg.storeId, channelKey: cfg.channelKey, paymentId: j.paymentId, orderName: j.orderName, totalAmount: j.totalAmount,
+        currency: 'CURRENCY_KRW', payMethod: method, customer: cust, customData: JSON.parse(j.customData), redirectUrl: HERE
+      });
+    }).then(function (res) {
+      busy = false; summary();
+      if (!res) return; // 다른 페이지로 넘어가는 방식 — 돌아오면 아래 start() 가 이어서 확인한다
+      if (res.code) return payErr(res.message || '결제가 완료되지 않았습니다. 다시 시도해 주세요.');
+      return confirmPay(order.paymentId, ch);
+    }).catch(function (e) { busy = false; summary(); payErr(e && e.user ? e.message : '결제를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.'); }); // 브라우저 · 결제 모듈의 원문 오류는 보이지 않는다
+  }
+
+  function start() {
+    var q = new URLSearchParams(location.search);
+    var saved = null; try { saved = JSON.parse(sessionStorage.getItem('ein-buy') || 'null'); } catch (e) { saved = null; }
+    var back = q.get('paymentId'), seen = q.get('o');
+    if (back && !ID_RE.test(back)) back = null; // 우리 주문번호 꼴이 아니면 쓰지 않는다(주소에 넣은 글이 화면에 나오지 않게)
+    if (seen && !ID_RE.test(seen)) seen = null;
+    // 결제창에서 돌아왔거나 주문 내용을 다시 볼 때 — 설정 조회가 실패하거나 판매가 멈춰 있어도 이어서 한다
+    function resume() {
+      if (back) {
+        if (q.get('code')) return fail('결제가 완료되지 않았습니다', '결제가 취소되었거나 승인되지 않았습니다.', null);
+        return confirmPay(back, saved && saved.id === back ? saved.ch : null);
+      }
+      var late = function () { return fail('주문 확인이 지연되고 있습니다', '잠시 후 [다시 확인]을 눌러 주세요.', seen, { href: '/buy/?o=' + encodeURIComponent(seen), text: '다시 확인' }); };
+      return api('/pay/result?o=' + encodeURIComponent(seen)).then(function (j) {
+        if (j.ok && j.state === 'credited') { $('d-lead').textContent = '결제가 완료된 주문입니다.'; return done(seen, j.name, j.days, j.refundAt, j.paidAt, j.amount); }
+        if (j.ok && j.state === 'cancelled') return fail('취소된 결제입니다', '이 주문은 결제가 취소되어 환불 처리되었습니다.', seen, BUY);
+        if (j.retry || j._http >= 500) return late();
+        return fail('주문을 찾지 못했습니다', '주문번호를 다시 확인해 주세요.', null, BUY);
+      }, late);
+    }
+    api('/pay/config').then(function (c) {
+      cfg = c;
+      if (back || seen) return resume();
+      if (!c.ok || c.mode === 'off') return show('v-off');
+      if (c.mode === 'pause') { // 판매만 멈춤 — 주문 조회 · 환불 신청은 그대로
+        $('off-title').textContent = '이용권 판매를 잠시 중단했습니다'; $('off-msg').textContent = '자세한 내용은 아인 홈의 공지를 확인해 주세요.'; $('off-acts').hidden = true;
+        return show('v-off');
+      }
+      if (!c.products) return show('v-off');
+      product = c.products[0].id;
+      $('test-banner').hidden = c.mode !== 'test';
+      drawForm(); show('v-form');
+      var pre = chanId(location.hash); if (pre) { $('channel').value = pre; checkChannel(); }
+    }, function () { if (back || seen) return resume(); show('v-off'); });
+  }
+  // 휴대전화에서 결제창으로 갔다가 [뒤로]로 돌아오면(브라우저가 화면을 그대로 되살림) 결제 단추가 잠겨 있지 않게
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { busy = false; if (cfg && cfg.products && product) summary(); } });
+
+  $('rf-send').addEventListener('click', sendRefund);
+  $('d-print').addEventListener('click', function () { window.print(); });
+  $('chan-check').addEventListener('click', checkChannel);
+  $('channel').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); checkChannel(); } });
+  $('chan-change').addEventListener('click', function () { channel = null; $('chan-ok').hidden = true; $('chan-in').hidden = false; summary(); $('channel').focus(); });
+  $('agree1').addEventListener('change', summary);
+  $('pay').addEventListener('click', pay);
+  start();
+})();
+</script>
+</body>
+</html>
