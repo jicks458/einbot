@@ -38,7 +38,7 @@
       "description": "Microsoft Store 설치부터 방송 계정 로그인, 봇 이름 설정, 봇 시작까지 치지직 채팅봇 아인을 붙이는 순서.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-25",
       "mainEntityOfPage": "https://einbot.kr/guide/install/",
       "image": "https://einbot.kr/og.png?v=2",
       "author": { "@id": "https://einbot.kr/#org" },
@@ -57,8 +57,8 @@
         { "@type": "HowToStep", "name": "Microsoft Store에서 설치", "text": "아래 버튼을 누르거나 Microsoft Store 앱에서 아인을 검색해 [설치]를 누릅니다.", "url": "https://einbot.kr/guide/install/#step1" },
         { "@type": "HowToStep", "name": "아인 실행", "text": "설치가 완료되면 시작 메뉴에서 아인을 실행합니다. 초기 설정 화면이 나타납니다.", "url": "https://einbot.kr/guide/install/#step2" },
         { "@type": "HowToStep", "name": "방송 계정으로 로그인", "text": "[로그인 창 열기]를 누릅니다. 방송 계정으로 로그인합니다. 동의 화면에서 모든 항목을 선택한 상태로 [동의]를 누릅니다.", "url": "https://einbot.kr/guide/install/#step4" },
-        { "@type": "HowToStep", "name": "봇 이름 정하기 (선택)", "text": "치지직 → 네이버 게임 프로필 → 프로필 편집에서 봇 계정 닉네임을 원하는 봇 이름으로 변경합니다. [봇 계정으로 쓸게요]를 선택하고 [봇 계정으로 로그인]을 누릅니다. 열린 창에서 봇 계정으로 로그인하고 [로그인 상태 유지]를 켭니다. 창이 닫히면 연결이 완료됩니다.", "url": "https://einbot.kr/guide/install/#step5" },
-        { "@type": "HowToStep", "name": "봇 시작", "text": "초기 설정 마지막 화면에서 \"컴퓨터를 켜면 아인과 봇을 자동으로 켜기\"를 켠 상태로 [확인하고 창 닫기]를 누릅니다. 아인 창의 [시작]을 누릅니다. 방송을 켜고 채팅에 !출첵을 입력합니다.", "url": "https://einbot.kr/guide/install/#step6" }
+        { "@type": "HowToStep", "name": "봇 이름 정하기 (선택)", "text": "치지직 → 네이버 게임 프로필 → 프로필 편집에서 봇 계정 닉네임을 원하는 봇 이름으로 변경합니다. 초기 설정 화면의 2단계에서 [봇 계정으로 로그인]을 누릅니다. 열린 창에서 봇 계정으로 로그인하고 [로그인 상태 유지]를 켭니다. 창이 닫히면 연결이 완료됩니다.", "url": "https://einbot.kr/guide/install/#step5" },
+        { "@type": "HowToStep", "name": "봇 시작", "text": "초기 설정의 \"준비가 끝났어요\" 화면에서 \"컴퓨터를 켜면 아인과 봇을 자동으로 켜기\"를 켠 상태로 둡니다. [기능 알아보기]를 누르면 출석 인사·후원 인사·신청곡 안내가 이어지고, [안내 없이 창 닫기]를 누르면 바로 끝납니다. 아인 창의 [시작]을 누릅니다. 방송을 켜고 채팅에 !출첵을 입력합니다.", "url": "https://einbot.kr/guide/install/#step6" }
       ]
     }
   ]
@@ -125,6 +125,7 @@
       <a href="/guide/participation/#raffle">🎁 추첨</a>
       <a href="/guide/participation/#wheel">🎡 돌림판</a>
       <a href="/guide/participation/#roulette">🧀 후원 룰렛</a>
+      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">기능 창 · 시간</div>
       <a href="/guide/time/#counter">🔢 카운터</a>
       <a href="/guide/time/#timer">⏳ 타이머</a>
@@ -133,15 +134,14 @@
       <a href="/guide/overlay/#chat">💬 채팅 오버레이</a>
       <a href="/guide/overlay/#alert">🔔 알림 오버레이</a>
       <a href="/guide/overlay/#goal">🎯 후원 목표</a>
+      <a href="/guide/overlay/#board">📺 전광판</a>
       <a href="/guide/time/#style">🎨 오버레이 꾸미기</a>
       <div class="dn-grp">기능 창 · 소리·연동</div>
       <a href="/guide/overlay/#songs">🎵 신청곡</a>
       <a href="/guide/overlay/#tts">🔊 TTS 읽어주기</a>
       <a href="/guide/overlay/#tits">🍌 TITS 던지기</a>
-      <a href="/guide/overlay/#vts">🎭 VTube Studio</a>
+      <a href="/guide/overlay/#vts">🎭 아바타 연동</a>
       <a href="/guide/overlay/#dark">🌙 다크 모드</a>
-      <div class="dn-grp">기능 창 · 시청자</div>
-      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">안 될 때</div>
       <a href="/guide/troubleshooting/">🩹 증상별 확인</a>
       <a href="/updates/">🗂 업데이트 기록</a>
@@ -157,7 +157,7 @@
       <p class="eyebrow">설치 가이드</p>
       <h1>치지직 채팅봇 설치 방법 — 아인 5분 설치 가이드</h1>
       <p class="lead">Microsoft Store에서 설치하고 방송 계정으로 로그인한 뒤 [시작]&#8288;을 누릅니다. API 키를 발급받을 필요가 없습니다.</p>
-      <p class="meta">2026년 11월 27일 수정 · Windows 10·11</p>
+      <p class="meta">2026년 12월 25일 수정 · Windows 10·11</p>
       <p class="watch">▶ <a href="https://youtu.be/zUiRGK2pYPQ" target="_blank" rel="noopener">영상으로 보기 (1분 5초)</a></p>
 
       <div class="toc">
@@ -212,10 +212,10 @@
 
       <section class="step" id="step5">
         <h2><span class="n">4</span>봇 이름 정하기 (선택)</h2>
-        <p>이 단계를 건너뛰면 봇의 응답은 "아인 봇" 이름으로 표시됩니다. 방송에 맞는 봇 이름을 쓰려면 아래 순서로 봇 계정(방송 계정과 다른 네이버 부계정)을 연결합니다.</p>
+        <p>지금 정하지 않으려면 [지금은 공용 이름으로 시작]을 누릅니다. 이 경우 봇의 응답은 "아인 봇" 이름으로 표시됩니다. 방송에 맞는 봇 이름을 쓰려면 아래 순서로 봇 계정(방송 계정과 다른 네이버 부계정)을 연결합니다.</p>
         <ol>
           <li>치지직 → 네이버 게임 프로필 → 프로필 편집에서 봇 계정 닉네임을 원하는 봇 이름으로 변경합니다. 닉네임은 변경 후 30일 동안 다시 변경할 수 없습니다.</li>
-          <li>[봇 계정으로 쓸게요]를 선택하고 [봇 계정으로 로그인]을 누릅니다. 이 버튼은 설정 → 봇 계정에도 있습니다.
+          <li>초기 설정 화면의 2단계에서 [봇 계정으로 로그인]을 누릅니다. 이 버튼은 설정 → 봇 계정에도 있습니다.
             <img class="shot" src="/img/shots/install-bot-login.png?v=280" width="684" height="234" alt="설정 창 봇 계정 화면의 [봇 계정으로 로그인] 버튼과 아래 [로그인 상태 유지]를 켜 두라는 안내" loading="lazy">
           </li>
           <li>열린 창에서 <b>봇 계정으로</b> 로그인하고 [로그인 상태 유지]를 켭니다. 창이 닫히면 연결이 완료됩니다.</li>
@@ -228,7 +228,7 @@
       <section class="step" id="step6">
         <h2><span class="n">5</span>봇 시작</h2>
         <ol>
-          <li>초기 설정 마지막 화면에서 "컴퓨터를 켜면 아인과 봇을 자동으로 켜기"를 켠 상태로 [확인하고 창 닫기]를 누릅니다.</li>
+          <li>초기 설정의 "준비가 끝났어요" 화면에서 "컴퓨터를 켜면 아인과 봇을 자동으로 켜기"를 켠 상태로 둡니다. [기능 알아보기]를 누르면 출석 인사·후원 인사·신청곡 안내가 이어지고, [안내 없이 창 닫기]를 누르면 바로 끝납니다.</li>
           <li>아인 창의 [시작]을 누릅니다.
             <img class="shot" src="/img/shots/install-app-running.png?v=261" width="430" height="340" alt="아인 창 — 봇이 실행 중입니다 상태 카드와 [중지] 버튼" loading="lazy">
           </li>

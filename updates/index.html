@@ -39,7 +39,7 @@
   "inLanguage": "ko-KR",
   "isPartOf": { "@id": "https://einbot.kr/#website" },
   "about": { "@id": "https://einbot.kr/#app" },
-  "dateModified": "2026-12-18",
+  "dateModified": "2026-12-25",
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -88,7 +88,25 @@
       <p class="lead">버전별 변경 사항을 날짜와 함께 안내합니다. 최신 내용이 맨 위에 있습니다.</p>
       <p class="how">2.2.3 버전부터는 새 버전이 나오면 방송하지 않는 동안 아인이 새 버전을 자동으로 설치하고 다시 실행합니다. 실행 중이던 봇도 다시 시작합니다. 업데이트되지 않으면 <a href="/guide/troubleshooting/#update">문제 해결 '자동 업데이트'</a>를 확인해 주시기 바랍니다. 개선 의견이나 필요한 기능은 <a href="/discord/">디스코드 문의 서버</a> 또는 <a href="mailto:einbot.help@gmail.com">einbot.help@gmail.com</a> 으로 보내 주시기 바랍니다.</p>
 
-      <section class="ver latest" id="v2-13-1">
+      <section class="ver latest" id="v2-14-0">
+        <h2>2.14.0 <span class="date">2026년 12월 25일</span></h2>
+        <p class="pkg">스토어 버전 2.14.0.0</p>
+        <ul>
+          <li><b>전광판을 추가했습니다.</b> "물 떠 올게요"처럼 직접 적은 글을 방송 화면에 띄웁니다. 모양은 11가지 중에서 선택하며, 글자 크기와 색을 정할 수 있습니다. 자주 쓰는 글은 미리 적어 두고 눌러서 띄울 수 있습니다. 기능 창 → 전광판에서 사용합니다. <a href="/guide/overlay/#board">전광판</a></li>
+          <li><b>채팅으로 전광판을 띄울 수 있습니다.</b> "채팅으로 띄우기 사용"을 켜면 방장과 매니저가 채팅에 <code>!전광판</code>과 띄울 글을 입력해 띄우고, <code>!전광판내리기</code>로 내릴 수 있습니다. 기본으로 꺼져 있습니다.</li>
+          <li><b>OBS 독에서 전광판을 띄우고 내릴 수 있습니다.</b> 미리 적어 둔 글이 OBS 안에 단추로 표시됩니다. 기능 창 → 전광판의 "OBS 독으로 띄우기"에서 추가합니다.</li>
+          <li><b>구독 1티어와 2티어에 서로 다른 설정을 정할 수 있습니다.</b> TITS 던지기와 VTube Studio 단축키의 구독·구독권 선물 규칙에서 "티어 나누기"를 켜면 2티어 설정이 따로 표시됩니다. <a href="/guide/overlay/#tits">TITS 던지기</a> · <a href="/guide/overlay/#vts">아바타 연동</a></li>
+          <li><b>VTube Studio에서 켠 표정을 정한 시간 뒤에 끌 수 있습니다.</b> 표정을 켜는 단축키를 선택하면 표시되는 "되돌리기" 칸에 시간(초)을 입력합니다. <a href="/guide/overlay/#vts">아바타 연동</a></li>
+          <li><b>VNyan 연동을 추가했습니다.</b> 후원·구독·구독권 선물·채팅에 맞춰 VNyan에 신호를 보냅니다. 기능 창 → 아바타 연동의 "VNyan"에서 켭니다. <a href="/guide/overlay/#vnyan">VNyan으로 보내기</a></li>
+          <li>기능 창의 "VTube Studio" 화면 이름을 "아바타 연동"으로 바꿨습니다. 만들어 둔 규칙은 그대로 유지됩니다.</li>
+          <li>설정 창과 기능 창의 화면을 알아보기 쉽게 정리했습니다. 일부 화면과 단추의 이름·위치가 바뀌었으며, 저장한 설정은 그대로 유지됩니다. 업데이트 전부터 열어 둔 설정 창과 기능 창은 닫고 다시 열어야 새 화면이 표시됩니다.</li>
+          <li>초기 설정을 마친 뒤 볼 수 있는 기능 안내를 추가했습니다.</li>
+          <li>새 기능은 직접 켜거나 누르기 전에는 동작하지 않습니다.</li>
+          <li>진단 정보의 기능 사용 횟수에 전광판에 글을 띄운 횟수와 VNyan으로 보낸 횟수를 추가했습니다. 횟수만 보내며 띄운 글, VNyan으로 보낸 글, Action 이름은 보내지 않습니다. 최초 실행 신호에는 기능 안내의 진행 단계(안내를 열었는지, 인사말을 저장했는지, 끝까지 보았는지)를 추가했습니다. <a href="/privacy.html">개인정보처리방침</a></li>
+        </ul>
+      </section>
+
+      <section class="ver" id="v2-13-1">
         <h2>2.13.1 <span class="date">2026년 12월 18일</span></h2>
         <p class="pkg">스토어 버전 2.13.1.0</p>
         <ul>

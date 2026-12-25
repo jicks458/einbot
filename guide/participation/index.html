@@ -41,7 +41,7 @@
       { "@type": "ListItem", "position": 1, "name": "아인", "item": "https://einbot.kr/" },
       { "@type": "ListItem", "position": 2, "name": "가이드", "item": "https://einbot.kr/guide/" },
       { "@type": "ListItem", "position": 3, "name": "치지직 투표·추첨·돌림판·후원 룰렛 사용법", "item": "https://einbot.kr/guide/participation/" } ] },
-    { "@type": "TechArticle", "headline": "치지직 투표·추첨·돌림판·후원 룰렛 사용법", "description": "치지직 방송에서 투표, 시청자 추첨, 돌림판, 후원 룰렛을 채팅봇으로 하는 방법. 봇을 켠 뒤 아인 창의 [기능]에서 고르고 버튼으로 진행하면, 시청자는 채팅에 번호나 말 한마디만 칩니다. OBS 오버레이 주소와 권장 크기까지.", "inLanguage": "ko", "datePublished": "2026-09-17", "dateModified": "2026-11-27",
+    { "@type": "TechArticle", "headline": "치지직 투표·추첨·돌림판·후원 룰렛 사용법", "description": "치지직 방송에서 투표, 시청자 추첨, 돌림판, 후원 룰렛을 채팅봇으로 하는 방법. 봇을 켠 뒤 아인 창의 [기능]에서 고르고 버튼으로 진행하면, 시청자는 채팅에 번호나 말 한마디만 칩니다. OBS 오버레이 주소와 권장 크기까지.", "inLanguage": "ko", "datePublished": "2026-09-17", "dateModified": "2026-12-25",
       "author": { "@type": "Person", "name": "Jicks" }, "publisher": { "@type": "Organization", "name": "아인", "logo": { "@type": "ImageObject", "url": "https://einbot.kr/img/icon-256.png" } },
       "mainEntityOfPage": "https://einbot.kr/guide/participation/" }
   ]
@@ -108,6 +108,7 @@
       <a href="/guide/participation/#raffle">🎁 추첨</a>
       <a href="/guide/participation/#wheel">🎡 돌림판</a>
       <a href="/guide/participation/#roulette">🧀 후원 룰렛</a>
+      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">기능 창 · 시간</div>
       <a href="/guide/time/#counter">🔢 카운터</a>
       <a href="/guide/time/#timer">⏳ 타이머</a>
@@ -116,15 +117,14 @@
       <a href="/guide/overlay/#chat">💬 채팅 오버레이</a>
       <a href="/guide/overlay/#alert">🔔 알림 오버레이</a>
       <a href="/guide/overlay/#goal">🎯 후원 목표</a>
+      <a href="/guide/overlay/#board">📺 전광판</a>
       <a href="/guide/time/#style">🎨 오버레이 꾸미기</a>
       <div class="dn-grp">기능 창 · 소리·연동</div>
       <a href="/guide/overlay/#songs">🎵 신청곡</a>
       <a href="/guide/overlay/#tts">🔊 TTS 읽어주기</a>
       <a href="/guide/overlay/#tits">🍌 TITS 던지기</a>
-      <a href="/guide/overlay/#vts">🎭 VTube Studio</a>
+      <a href="/guide/overlay/#vts">🎭 아바타 연동</a>
       <a href="/guide/overlay/#dark">🌙 다크 모드</a>
-      <div class="dn-grp">기능 창 · 시청자</div>
-      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">안 될 때</div>
       <a href="/guide/troubleshooting/">🩹 증상별 확인</a>
       <a href="/updates/">🗂 업데이트 기록</a>
@@ -140,7 +140,7 @@
       <p class="eyebrow">참여 기능 가이드</p>
       <h1>치지직 투표·추첨·돌림판·후원 룰렛 사용법</h1>
       <p class="lead">봇을 켠 뒤 아인 창의 [기능]&#8288;에서 기능을 선택하고 버튼으로 진행합니다. 시청자는 채팅에 번호나 짧은 키워드만 입력하면 됩니다.</p>
-      <p class="meta">2026년 11월 27일 수정</p>
+      <p class="meta">2026년 12월 25일 수정</p>
 
       <div class="toc">
         <b>차례</b>
@@ -157,7 +157,7 @@
 
       <h2 id="open">기능 창 여는 법</h2>
       <p>아인 창에서 <b>봇을 켠 다음</b> [설정] 오른쪽의 [기능] 타일을 누릅니다. 봇이 꺼져 있으면 "봇을 먼저 시작하세요"라는 안내가 표시되고 창이 열리지 않습니다.</p>
-      <p>왼쪽 목록에서 기능을 선택합니다(숨긴 기능은 [숨긴 기능 N개]에 있음). 채팅·알림 오버레이와 신청곡·TTS·TITS는 <a href="/guide/overlay/">화면·소리 가이드</a>에서 안내합니다.</p>
+      <p>왼쪽 목록에서 기능을 선택합니다(숨긴 기능은 [숨긴 기능 N개]에 있음). 채팅·알림 오버레이, 후원 목표, 전광판, 신청곡·TTS·TITS·아바타 연동은 <a href="/guide/overlay/">화면·소리 가이드</a>에서, 출석부는 <a href="/guide/attendance/#attend">출석 가이드</a>에서 안내합니다.</p>
       <p class="ask">아인을 아직 설치하지 않았다면 → <a href="/guide/install/">설치 가이드</a>(5분)</p>
 
       <h2 id="vote">투표</h2>
@@ -238,7 +238,7 @@
       </ul>
 
       <h2 id="obs">OBS에 띄우기</h2>
-      <p>기능 창 각 화면 맨 위의 [URL 복사]로 주소를 복사해 OBS 브라우저 소스로 추가합니다. 폭과 높이는 권장 크기로 설정합니다.</p>
+      <p>기능 창 각 화면 맨 위의 [URL 복사]로 주소를 복사해 OBS 브라우저 소스로 추가합니다. 너비와 높이는 권장 크기로 설정합니다.</p>
       <div class="tbl"><table>
         <tr><th>오버레이</th><th>주소</th><th>권장 크기</th></tr>
         <tr><td>투표</td><td><code class="copy">http://localhost:8391/overlay/vote</code></td><td>560×420</td></tr>
@@ -252,7 +252,7 @@
       <h3>[기능]을 눌렀는데 "봇을 먼저 시작하세요"라고 나와요.</h3>
       <p>아인 창의 [시작]을 눌러 봇을 켜고, 몇 초 후 [기능]을 다시 누릅니다. 자세히 → <a href="/guide/troubleshooting/#features">문제 해결</a></p>
       <h3>OBS에 아무것도 표시되지 않아요.</h3>
-      <p>돌림판은 회전할 때만 표시됩니다(항상 표시하려면 <code>?hidden=0</code>). 브라우저 소스의 "보이지 않을 때 소스 종료" 옵션은 꺼 두어야 합니다. 자세히 → <a href="/guide/troubleshooting/#overlay">문제 해결</a></p>
+      <p>돌림판은 회전할 때만 표시됩니다(항상 표시하려면 <code>?hidden=0</code>). 브라우저 소스의 "소스가 보이지 않는 경우 종료" 옵션은 꺼 두어야 합니다. 자세히 → <a href="/guide/troubleshooting/#overlay">문제 해결</a></p>
 
       <div class="related">
         <h2>다음 읽을 글</h2>

@@ -49,7 +49,7 @@
       "description": "치즈 후원, 구독, 구독권 선물, 새 팔로우에 봇이 자동으로 감사 인사하게 하는 설정. 필요한 권한, 치환자, 문구 예시, 안 나갈 때 확인할 것.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-25",
       "mainEntityOfPage": "https://einbot.kr/guide/donation/",
       "image": "https://einbot.kr/og.png?v=2",
       "author": { "@id": "https://einbot.kr/#org" },
@@ -140,6 +140,7 @@
       <a href="/guide/participation/#raffle">🎁 추첨</a>
       <a href="/guide/participation/#wheel">🎡 돌림판</a>
       <a href="/guide/participation/#roulette">🧀 후원 룰렛</a>
+      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">기능 창 · 시간</div>
       <a href="/guide/time/#counter">🔢 카운터</a>
       <a href="/guide/time/#timer">⏳ 타이머</a>
@@ -148,15 +149,14 @@
       <a href="/guide/overlay/#chat">💬 채팅 오버레이</a>
       <a href="/guide/overlay/#alert">🔔 알림 오버레이</a>
       <a href="/guide/overlay/#goal">🎯 후원 목표</a>
+      <a href="/guide/overlay/#board">📺 전광판</a>
       <a href="/guide/time/#style">🎨 오버레이 꾸미기</a>
       <div class="dn-grp">기능 창 · 소리·연동</div>
       <a href="/guide/overlay/#songs">🎵 신청곡</a>
       <a href="/guide/overlay/#tts">🔊 TTS 읽어주기</a>
       <a href="/guide/overlay/#tits">🍌 TITS 던지기</a>
-      <a href="/guide/overlay/#vts">🎭 VTube Studio</a>
+      <a href="/guide/overlay/#vts">🎭 아바타 연동</a>
       <a href="/guide/overlay/#dark">🌙 다크 모드</a>
-      <div class="dn-grp">기능 창 · 시청자</div>
-      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">안 될 때</div>
       <a href="/guide/troubleshooting/">🩹 증상별 확인</a>
       <a href="/updates/">🗂 업데이트 기록</a>
@@ -172,7 +172,7 @@
       <p class="eyebrow">후원·구독·팔로우 인사 가이드</p>
       <h1>치지직 후원·구독·팔로우 감사 인사 자동으로 하기</h1>
       <p class="lead">후원&#8288;·구독&#8288;·선물 인사는 기본으로 켜져 있습니다. 팔로우 인사는 봇 계정을 <a href="#follow-setup">채널 관리자로 지정</a>한 뒤 켜야 합니다.</p>
-      <p class="meta">2026년 11월 27일 수정</p>
+      <p class="meta">2026년 12월 25일 수정</p>
 
       <div class="toc">
         <b>차례</b>
@@ -212,13 +212,13 @@
 
       <h2 id="donation">치즈 후원 감사 인사</h2>
       <p>시청자가 치즈를 후원하면 봇이 바로 감사 인사를 전송합니다. 익명 후원인 경우 이름 대신 "익명의 후원자"로 표시됩니다.</p>
-      <p>설정 → 후원 인사에서 기능을 켜고 끄거나 문구를 변경할 수 있습니다. 치환자는 <code>{이름}</code> <code>{호칭}</code> <code>{금액}</code> <code>{메시지}</code>입니다. <code>{메시지}</code>는 문구 끝에 넣는 것을 권장합니다. 후원 메시지가 없으면 이 자리는 비어 있게 됩니다.</p>
+      <p>설정 → 후원 인사에서 기능을 켜고 끄거나 문구를 변경할 수 있습니다. 넣을 수 있는 말은 <code>{이름}</code> <code>{호칭}</code> <code>{금액}</code> <code>{메시지}</code>입니다. <code>{메시지}</code>는 문구 끝에 넣는 것을 권장합니다. 후원 메시지가 없으면 이 자리는 비어 있게 됩니다.</p>
       <p>후원 룰렛을 켜 두었고 후원 금액이 후원 룰렛에 설정한 금액과 같으면, 감사 인사 대신 룰렛 결과가 전송됩니다(<a href="/guide/participation/#roulette">후원 룰렛</a>).</p>
 
       <h2 id="sub">구독 감사 인사</h2>
       <p>구독 인사는 채팅에 구독 메시지가 올라올 때만 전송됩니다. 시청자가 구독 또는 갱신 후 "기념 메시지를 남기시겠습니까?"에서 예를 누른 경우입니다. 메시지 없이 구독·갱신했거나 방송 중이 아닐 때 갱신한 경우에는 인사하지 않습니다.</p>
       <p>선물받아 시작된 구독에는 인사하지 않습니다. 기본 문구는 1티어이면 "3개월 구독", 2티어부터는 "3개월 2티어 구독"과 같이 티어를 함께 표시합니다.</p>
-      <p>설정 → 구독·선물 인사의 "구독·선물 인사 사용" 항목으로 구독 인사와 선물 인사를 함께 켜고 끕니다. 문구를 비워 두면 기본 문구가 전송됩니다. 치환자는 <code>{이름}</code> <code>{호칭}</code> <code>{개월}</code> <code>{티어표시}</code> <code>{티어번호}</code> <code>{티어}</code>이며, 각 치환자의 뜻은 <a href="/guide/commands/#vars">치환자 한눈에</a> 표에서 확인할 수 있습니다.</p>
+      <p>설정 → 구독·선물 인사의 "구독·선물 인사 사용" 항목으로 구독 인사와 선물 인사를 함께 켜고 끕니다. 문구를 비워 두면 기본 문구가 전송됩니다. 넣을 수 있는 말은 <code>{이름}</code> <code>{호칭}</code> <code>{개월}</code> <code>{티어표시}</code> <code>{티어번호}</code> <code>{티어}</code>이며, 각각의 뜻은 <a href="/guide/commands/#vars">넣을 수 있는 말 한눈에</a> 표에서 확인할 수 있습니다.</p>
 
       <h2 id="gift">구독권 선물 감사 인사</h2>
       <p>구독권을 선물하면 <b>선물한 시청자에게</b> 인사합니다. 방송 중 채팅이 연결되어 있을 때, 봇을 켠 뒤 들어온 선물에만 인사합니다. 한 시청자가 여러 장을 선물하면 한 번에 인사합니다.</p>
@@ -240,7 +240,7 @@
       <p>봇 계정이 이미 목록에 있으면 해당 줄의 역할만 "채널 관리자"로 변경합니다. 팔로워 목록은 채널 관리자만 조회할 수 있으므로 이 설정이 필요합니다. 지정하면 1분 이내에 아인이 자동으로 확인합니다.</p>
       <div class="warn"><p>채널 관리자에게는 방송 제목 변경 등의 권한도 함께 부여됩니다. 채널 관리자 역할은 본인의 봇 계정에만 지정해 주세요.</p></div>
       <h3 id="follow-on">켜기</h3>
-      <p>설정 → 팔로우 인사에서 "팔로우 인사 사용"을 켜고 [저장]을 누릅니다. 치환자는 <code>{이름}</code> <code>{호칭}</code> <code>{인원}</code>(이번에 팔로우한 시청자 수)입니다.</p>
+      <p>설정 → 팔로우 인사에서 "팔로우 인사 사용"을 켜고 [저장]을 누릅니다. 넣을 수 있는 말은 <code>{이름}</code> <code>{호칭}</code> <code>{인원}</code>(이번에 팔로우한 시청자 수)입니다.</p>
       <p>팔로우 인사는 방송 중에만, 같은 시청자에게 한 번만 전송됩니다. 방송 화면 카드와 알림 소리는 기능 창 → <a href="/guide/overlay/#alert">알림 오버레이</a>에서 별도로 켭니다. 두 기능 모두 기본으로 꺼져 있습니다.</p>
       <p class="ask">아인을 아직 설치하지 않았다면 → <a href="/guide/install/">설치 가이드</a>(5분)</p>
 
@@ -269,7 +269,7 @@
         <h2>다음 읽을 글</h2>
         <ul>
           <li><a href="/guide/overlay/">채팅 오버레이·신청곡·알림·TTS·TITS 설정</a><span>알림 카드와 알림 소리</span></li>
-          <li><a href="/guide/commands/">명령어 목록과 설정 방법</a><span>치환자, 반복 공지</span></li>
+          <li><a href="/guide/commands/">명령어 목록과 설정 방법</a><span>넣을 수 있는 말, 반복 공지</span></li>
           <li><a href="/guide/troubleshooting/">치지직 채팅봇이 안 될 때 확인할 것</a><span>증상별 해결</span></li>
         </ul>
       </div>

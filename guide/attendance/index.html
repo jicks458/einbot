@@ -69,7 +69,7 @@
       "description": "인사말 출석, 하루 기준 시각, 첫 출석·오랜만·이미 출석 문구, 누적 횟수, 다른 봇에서 출석 기록 이어받기, 오늘 채팅한 시청자를 모아 보는 출석부.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-11-27",
+      "dateModified": "2026-12-25",
       "mainEntityOfPage": "https://einbot.kr/guide/attendance/",
       "image": "https://einbot.kr/og.png?v=2",
       "author": { "@id": "https://einbot.kr/#org" },
@@ -160,6 +160,7 @@
       <a href="/guide/participation/#raffle">🎁 추첨</a>
       <a href="/guide/participation/#wheel">🎡 돌림판</a>
       <a href="/guide/participation/#roulette">🧀 후원 룰렛</a>
+      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">기능 창 · 시간</div>
       <a href="/guide/time/#counter">🔢 카운터</a>
       <a href="/guide/time/#timer">⏳ 타이머</a>
@@ -168,15 +169,14 @@
       <a href="/guide/overlay/#chat">💬 채팅 오버레이</a>
       <a href="/guide/overlay/#alert">🔔 알림 오버레이</a>
       <a href="/guide/overlay/#goal">🎯 후원 목표</a>
+      <a href="/guide/overlay/#board">📺 전광판</a>
       <a href="/guide/time/#style">🎨 오버레이 꾸미기</a>
       <div class="dn-grp">기능 창 · 소리·연동</div>
       <a href="/guide/overlay/#songs">🎵 신청곡</a>
       <a href="/guide/overlay/#tts">🔊 TTS 읽어주기</a>
       <a href="/guide/overlay/#tits">🍌 TITS 던지기</a>
-      <a href="/guide/overlay/#vts">🎭 VTube Studio</a>
+      <a href="/guide/overlay/#vts">🎭 아바타 연동</a>
       <a href="/guide/overlay/#dark">🌙 다크 모드</a>
-      <div class="dn-grp">기능 창 · 시청자</div>
-      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">안 될 때</div>
       <a href="/guide/troubleshooting/">🩹 증상별 확인</a>
       <a href="/updates/">🗂 업데이트 기록</a>
@@ -192,7 +192,7 @@
       <p class="eyebrow">출석 체크 가이드</p>
       <h1>치지직 출석 체크 봇 설정 방법</h1>
       <p class="lead">출석 체크는 기본으로 켜져 있습니다. 시청자가 <code>!출첵</code>이나 "안녕하세요"를 입력하면 봇이 누적 출석 일수와 함께 인사합니다. 오늘 채팅한 시청자는 기능 창의 <a href="#attend">출석부</a>에서 한눈에 확인할 수 있습니다.</p>
-      <p class="meta">2026년 11월 27일 수정</p>
+      <p class="meta">2026년 12월 25일 수정</p>
       <p class="watch">▶ <a href="https://youtu.be/VMPii6UTv_Y" target="_blank" rel="noopener">영상으로 보기 (1분 34초)</a></p>
 
       <div class="toc">
@@ -223,7 +223,7 @@
       <p>시청자가 <code>!출첵</code>이나 <code>!출석</code>을 입력하면 출석으로 기록됩니다. 명령어 이름은 설정에서 변경할 수 있으며, 쉼표로 구분해 여러 개를 등록할 수 있습니다. 예: <code>출첵, 출석, 출근</code></p>
       <h3>2. 인사말로: "안녕하세요" "O하"</h3>
       <p>기호 없이 인사말만 입력해도 출석으로 기록됩니다. 기본 인사말은 "안녕하세요"와 "O하"입니다. 설정의 "인사말로 출석 처리" 칸에 쉼표로 구분해 추가할 수 있습니다. 예: <code>안녕하세요, O하, 하이, ㅎㅇ</code></p>
-      <p>처음 설정할 때는 방송 계정 이름의 첫 글자를 딴 "O하" 형태의 인사말이 하나 등록됩니다. 첫 글자에 "하"를 붙인 말이 흔히 쓰는 낱말이 되거나 이름이 한글로 시작하지 않으면 "O하"를 그대로 둡니다. 이미 사용 중인 분의 설정은 변경되지 않습니다. 칸에 "O하"가 남아 있으면 설정의 안내 문구에 내 방송에 맞는 예시가 함께 표시됩니다.</p>
+      <p>처음 설정할 때는 방송 계정 이름의 첫 글자를 딴 "O하" 형태의 인사말이 하나 등록됩니다. 첫 글자에 "하"를 붙인 말이 흔히 쓰는 낱말이 되거나 이름이 한글로 시작하지 않으면 "O하"를 그대로 둡니다. 이미 사용 중인 분의 설정은 변경되지 않습니다. 버전 2.14.0부터는 초기 설정 뒤에 이어지는 기능 안내의 첫 화면에서도 인사말을 바꿀 수 있습니다. 칸에 "O하"가 남아 있으면 설정의 안내 문구에 내 방송에 맞는 예시가 함께 표시됩니다.</p>
       <p>인사말은 해당 문구만 정확히 입력했을 때 출석으로 기록됩니다. 예를 들어 "안녕하세요 오늘 뭐해요"는 출석으로 기록되지 않습니다.</p>
       <p>오늘 이미 출석한 시청자가 <code>!출첵</code>을 다시 입력하면 안내 메시지가 전송됩니다. 인사말을 다시 입력한 경우에는 봇이 응답하지 않습니다.</p>
 
@@ -241,7 +241,7 @@
         <tr><td>당일 중복 출석</td><td>오늘 출석한 뒤 <code>!출첵</code>을 다시 입력한 시청자</td><td>{호칭}, 오늘은 이미 출석했어요! 다음 출석은 {남은시간} 후에 가능해요.</td></tr>
       </table>
       </div>
-      <p>사용할 수 있는 치환자는 <code>{이름}</code> <code>{호칭}</code> <code>{횟수}</code>(누적 출석 일수)입니다. "당일 중복 출석" 문구에서는 <code>{남은시간}</code>도 사용할 수 있습니다.</p>
+      <p>문구에 넣을 수 있는 말은 <code>{이름}</code> <code>{호칭}</code> <code>{횟수}</code>(누적 출석 일수)입니다. "당일 중복 출석" 문구에서는 <code>{남은시간}</code>도 사용할 수 있습니다.</p>
 
       <h2 id="carry">다른 봇에서 출석 기록 이어받기</h2>
       <p>다른 봇에서 쌓은 누적 출석 횟수를 시청자별로 입력할 수 있습니다.</p>
@@ -278,7 +278,7 @@
       </div>
 
       <h2 id="attend">출석부 — 오늘 채팅한 시청자 한눈에</h2>
-      <p>기능 창 왼쪽 목록 맨 아래 "시청자" 묶음의 <b>출석부</b>(숨긴 경우 [숨긴 기능 N개]에 있음)는 오늘 채팅한 시청자를 모아 표시합니다. 출석부는 기본으로 켜져 있으며, 출석 인사와 별도로 동작합니다. <b>출석부는 방송인 화면에만 표시됩니다.</b> 채팅에는 아무것도 보내지 않으며, 방송 화면(오버레이)에도 표시되지 않습니다.</p>
+      <p>기능 창 왼쪽 목록 "참여" 묶음의 <b>출석부</b>(숨긴 경우 [숨긴 기능 N개]에 있음)는 오늘 채팅한 시청자를 모아 표시합니다. 출석부는 기본으로 켜져 있으며, 출석 인사와 별도로 동작합니다. <b>출석부는 방송인 화면에만 표시됩니다.</b> 채팅에는 아무것도 보내지 않으며, 방송 화면(오버레이)에도 표시되지 않습니다.</p>
       <div class="att" role="img" aria-label="출석부 예시 — 오늘 7명, 첫 방문 2명, 오랜만 2명. 첫 방문 꼬리표가 붙은 줄 둘, 15일 만·9일 만 꼬리표가 붙은 줄 둘, 아래 체크 묶음에 체크한 줄 둘">
         <div class="ah">오늘 채팅한 시청자 <span>7명 · 첫 방문 2 · 오랜만 2</span></div>
         <div class="seg"><span class="on">전체</span><span>첫 방문·오랜만</span></div>
@@ -336,7 +336,7 @@
       <div class="related">
         <h2>다음 읽을 글</h2>
         <ul>
-          <li><a href="/guide/commands/">명령어 목록과 설정 방법</a><span>기본 명령어, 치환자</span></li>
+          <li><a href="/guide/commands/">명령어 목록과 설정 방법</a><span>기본 명령어, 넣을 수 있는 말</span></li>
           <li><a href="/guide/donation/">후원·구독·팔로우 감사 인사 자동으로 하기</a><span>인사 문구와 팔로우 준비</span></li>
           <li><a href="/guide/troubleshooting/">치지직 채팅봇이 안 될 때 확인할 것</a><span>증상별 해결</span></li>
         </ul>

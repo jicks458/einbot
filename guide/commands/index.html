@@ -50,7 +50,7 @@
       "description": "아인의 기본 명령어, 방장·매니저 전용 명령어, 내가 만든 명령어 추가 방법, 치환자, 문구·이름·대기시간 설정, 반복 공지, 디스코드 알림.",
       "inLanguage": "ko-KR",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-25",
       "mainEntityOfPage": "https://einbot.kr/guide/commands/",
       "image": "https://einbot.kr/og.png?v=2",
       "author": { "@id": "https://einbot.kr/#org" },
@@ -141,6 +141,7 @@
       <a href="/guide/participation/#raffle">🎁 추첨</a>
       <a href="/guide/participation/#wheel">🎡 돌림판</a>
       <a href="/guide/participation/#roulette">🧀 후원 룰렛</a>
+      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">기능 창 · 시간</div>
       <a href="/guide/time/#counter">🔢 카운터</a>
       <a href="/guide/time/#timer">⏳ 타이머</a>
@@ -149,15 +150,14 @@
       <a href="/guide/overlay/#chat">💬 채팅 오버레이</a>
       <a href="/guide/overlay/#alert">🔔 알림 오버레이</a>
       <a href="/guide/overlay/#goal">🎯 후원 목표</a>
+      <a href="/guide/overlay/#board">📺 전광판</a>
       <a href="/guide/time/#style">🎨 오버레이 꾸미기</a>
       <div class="dn-grp">기능 창 · 소리·연동</div>
       <a href="/guide/overlay/#songs">🎵 신청곡</a>
       <a href="/guide/overlay/#tts">🔊 TTS 읽어주기</a>
       <a href="/guide/overlay/#tits">🍌 TITS 던지기</a>
-      <a href="/guide/overlay/#vts">🎭 VTube Studio</a>
+      <a href="/guide/overlay/#vts">🎭 아바타 연동</a>
       <a href="/guide/overlay/#dark">🌙 다크 모드</a>
-      <div class="dn-grp">기능 창 · 시청자</div>
-      <a href="/guide/attendance/#attend">📋 출석부</a>
       <div class="dn-grp">안 될 때</div>
       <a href="/guide/troubleshooting/">🩹 증상별 확인</a>
       <a href="/updates/">🗂 업데이트 기록</a>
@@ -173,7 +173,7 @@
       <p class="eyebrow">명령어 가이드</p>
       <h1>치지직 채팅봇 명령어 목록과 설정 방법</h1>
       <p class="lead">기본 명령어는 설치 직후부터 사용할 수 있습니다. 새 명령어는 채팅에 <code>!명령어추가 이름 내용</code>을 입력해 만듭니다.</p>
-      <p class="meta">2026년 12월 18일 수정</p>
+      <p class="meta">2026년 12월 25일 수정</p>
 
       <div class="toc">
         <b>차례</b>
@@ -182,7 +182,7 @@
           <li><a href="#attend">출석 체크</a></li>
           <li><a href="#admin">방장·매니저 전용 명령어</a></li>
           <li><a href="#custom">내가 만든 명령어</a></li>
-          <li><a href="#vars">치환자 한눈에</a></li>
+          <li><a href="#vars">넣을 수 있는 말 한눈에 (치환자)</a></li>
           <li><a href="#settings">문구와 이름 바꾸기</a></li>
           <li><a href="#notice">반복 공지</a></li>
           <li><a href="#discord">디스코드 알림</a></li>
@@ -204,7 +204,7 @@
       </table>
       </div>
       <p>"치수"는 기본 호칭입니다. 시청자를 부르는 방식은 <a href="#settings">설정</a>에서 변경할 수 있습니다.</p>
-      <p>신청곡 기능을 켜면 <code>!신청곡 유튜브링크</code>와 <code>!신청곡취소</code>도 사용할 수 있습니다. 신청곡 기능은 기본으로 꺼져 있습니다(<a href="/guide/overlay/#songs">신청곡 켜는 방법</a>).</p>
+      <p>신청곡 기능을 켜면 <code>!신청곡 유튜브링크</code>와 <code>!신청곡취소</code>도 사용할 수 있습니다. 신청곡 기능은 기본으로 꺼져 있습니다(<a href="/guide/overlay/#songs">신청곡 켜는 방법</a>). 버전 2.14.0부터는 신청곡을 켠 동안 <code>!명령어</code>의 답에도 <code>!신청곡</code>이 표시됩니다. 답이 채팅 한 줄(100자)을 넘으면 끝에 "외 3개"처럼 나머지 개수가 표시됩니다.</p>
       <p class="ask">아인을 아직 설치하지 않았다면 → <a href="/guide/install/">설치 가이드</a>(5분)</p>
 
       <h2 id="attend">출석 체크</h2>
@@ -220,6 +220,8 @@
         <tr><td><code class="copy" data-copy="!출석보정 ">!출석보정 닉네임 횟수</code></td><td>시청자의 누적 출석 일수를 수정합니다. 다른 봇의 기록을 이어받을 때 사용합니다. 예: <code>!출석보정 별빛여우 152</code></td></tr>
       </table>
       </div>
+
+      <p>전광판을 채팅으로 띄우고 내리는 <code>!전광판</code>과 <code>!전광판내리기</code>는 기능 창 → <a href="/guide/overlay/#board">전광판</a>에서 켜면 사용할 수 있습니다(버전 2.14.0부터). 기본으로 꺼져 있습니다.</p>
 
       <h3 id="live">방송 제목·카테고리 명령어</h3>
       <p>설정 → 기본 명령어에서 "방송 제목·카테고리 바꾸기"를 켜면 사용할 수 있습니다(버전 2.13.0부터). 기본으로 꺼져 있습니다. 방장·채널 관리자·채팅 운영자만 사용할 수 있습니다.</p>
@@ -252,13 +254,13 @@
       </div>
       <h3>방법 2. 설정 창에서</h3>
       <p>설정 → 내가 만든 명령어에서 [+ 명령어 추가]를 누르고, 이름과 대답을 입력한 뒤 [저장]을 누릅니다. 목록은 한 줄씩 접혀 있으며, 줄을 누르면 펼쳐져 수정할 수 있습니다.</p>
-      <p>대답에는 <code>{이름}</code> <code>{호칭}</code> <code>{횟수}</code>(이 명령어가 사용된 횟수)를 넣을 수 있습니다. 이름은 기본 명령어나 관리 명령어와 같을 수 없으며, 대답은 <code>!</code>로 시작할 수 없습니다. 같은 이름으로 다시 추가하면 기존 대답이 새 대답으로 바뀝니다.</p>
+      <p>대답에는 <code>{이름}</code> <code>{호칭}</code> <code>{횟수}</code>(이 명령어가 사용된 횟수)를 넣을 수 있습니다. 이름은 기본 명령어나 관리 명령어와 같을 수 없으며, 대답은 <code>!</code>로 시작할 수 없습니다. 같은 이름으로 다시 추가하면 기존 대답이 새 대답으로 바뀝니다. 설정 창에서는 봇이 답할 수 없는 명령어의 줄 아래에 이유가 표시됩니다(버전 2.14.0부터).</p>
 
-      <h2 id="vars">치환자 한눈에</h2>
-      <p>문구에 중괄호로 치환자를 넣으면 실제 값으로 바뀌어 표시됩니다.</p>
+      <h2 id="vars">넣을 수 있는 말 한눈에 (치환자)</h2>
+      <p>문구에 <code>{이름}</code>처럼 중괄호로 묶은 말을 넣으면 실제 값으로 바뀌어 표시됩니다. 설정 창에는 "넣을 수 있는 말"로 적혀 있습니다(버전 2.14.0부터). 다른 봇에서는 치환자나 변수라고 부르기도 합니다.</p>
       <div class="tbl">
       <table>
-        <tr><th>치환자</th><th>뜻</th><th>쓰는 곳</th></tr>
+        <tr><th>넣을 수 있는 말</th><th>뜻</th><th>쓰는 곳</th></tr>
         <tr><td><code>{이름}</code></td><td>시청자 닉네임</td><td>호칭, 내 명령어, 출석·후원·구독·팔로우 인사</td></tr>
         <tr><td><code>{호칭}</code></td><td>호칭을 붙인 이름</td><td>내 명령어, 출석·후원·구독·팔로우 인사</td></tr>
         <tr><td><code>{횟수}</code></td><td>누적 출석 일수 또는 명령어 사용 횟수</td><td>출석 인사, 내 명령어</td></tr>
